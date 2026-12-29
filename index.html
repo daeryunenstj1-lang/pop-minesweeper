@@ -6,54 +6,54 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="팡팡 지뢰찾기" />
-  <meta name="theme-color" content="#ff6b9d" id="meta-theme-color" />
-  <title>팡팡 지뢰찾기 — 핑크공주 & 최애콘서트</title>
+  <meta name="theme-color" content="#ff5c93" id="meta-theme-color" />
+  <title>💖 팡팡 지뢰찾기 — 도파민 클래식</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <style>
     :root {
-      --bg-grad: linear-gradient(160deg, #fff0f6 0%, #ffe6f2 45%, #fff8ec 100%);
-      --card-bg: rgba(255, 255, 255, 0.9);
-      --card-border: #f8c6d9;
-      --surface-soft: #fff2f7;
-      --text-main: #4a2033;
-      --text-muted: #8a516c;
-      --accent: #ef4d8b;
-      --accent-dark: #c92f6c;
-      --accent-soft: #ffe3ef;
-      --accent-text: #a41f55;
-      --board-bg: #ffdce9;
-      --board-border: #f5a6c4;
-      --cell-hidden: linear-gradient(150deg, #ffd1e3 0%, #ff9fc2 100%);
-      --cell-hidden-hover: linear-gradient(150deg, #ffe0ec 0%, #ffb4d0 100%);
-      --cell-hidden-shadow: #df729c;
-      --cell-open: #fffafd;
-      --cell-open-border: #f4d6e3;
-      --cheer-bg: linear-gradient(135deg, #fff0f7, #fff8ee);
-      --shadow-card: 0 8px 24px rgba(235, 90, 145, 0.12);
+      --bg-grad: linear-gradient(160deg, #ffe8f2 0%, #ffd9ea 45%, #fff5e6 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --card-border: #f7bfd6;
+      --surface-soft: #fff2f8;
+      --text-main: #43182c;
+      --text-muted: #844a66;
+      --accent: #ff4785;
+      --accent-dark: #c91e5b;
+      --accent-glow: rgba(255, 71, 133, 0.42);
+      --accent-soft: #ffe2ee;
+      --accent-text: #a1174c;
+      --board-bg: #f6cfe0;
+      --cell-hidden: #f7c3da;
+      --cell-hidden-shadow: #ba7394;
+      --cell-open: #fff8fb;
+      --cell-open-border: #e3bfd0;
+      --cheer-bg: linear-gradient(135deg, #fff0f7, #fff7ea);
+      --lcd-text: #ff4d7d;
+      --lcd-glow: rgba(255, 77, 125, 0.65);
     }
 
     [data-theme="idol"] {
-      --bg-grad: linear-gradient(160deg, #f3edff 0%, #e7dcff 48%, #fceeff 100%);
-      --card-bg: rgba(255, 255, 255, 0.9);
-      --card-border: #d0bbf8;
-      --surface-soft: #f3eeff;
-      --text-main: #2d1b54;
-      --text-muted: #684f96;
+      --bg-grad: linear-gradient(160deg, #efe7ff 0%, #dfd0ff 48%, #fdeaff 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --card-border: #ccb5f8;
+      --surface-soft: #f4efff;
+      --text-main: #28144d;
+      --text-muted: #654a96;
       --accent: #7c4dff;
-      --accent-dark: #5b2ee0;
+      --accent-dark: #5423d6;
+      --accent-glow: rgba(124, 77, 255, 0.42);
       --accent-soft: #eee6ff;
-      --accent-text: #4c20b8;
-      --board-bg: #e6ddff;
-      --board-border: #b69ef6;
-      --cell-hidden: linear-gradient(150deg, #d7c4ff 0%, #b091fa 100%);
-      --cell-hidden-hover: linear-gradient(150deg, #e5d8ff 0%, #c3a9fc 100%);
-      --cell-hidden-shadow: #7f5cd6;
-      --cell-open: #fbf8ff;
-      --cell-open-border: #e1d6f8;
+      --accent-text: #4c1db8;
+      --board-bg: #dcd0fa;
+      --cell-hidden: #cbb8fb;
+      --cell-hidden-shadow: #7f61c9;
+      --cell-open: #faf7ff;
+      --cell-open-border: #cfc1ef;
       --cheer-bg: linear-gradient(135deg, #f3ebff, #fff0fb);
-      --shadow-card: 0 8px 24px rgba(124, 77, 255, 0.14);
+      --lcd-text: #cca0ff;
+      --lcd-glow: rgba(204, 160, 255, 0.7);
     }
 
     * {
@@ -75,63 +75,322 @@
     body {
       display: flex;
       justify-content: center;
-      padding: max(12px, env(safe-area-inset-top)) 12px max(18px, env(safe-area-inset-bottom));
+      padding: max(10px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom));
+    }
+
+    .bg-photo-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      filter: blur(18px) saturate(1.18);
+      transform: scale(1.08);
+      transition: opacity 0.4s ease;
+    }
+
+    .screen-flash {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 75;
+      opacity: 0;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.55), var(--accent-glow));
+    }
+
+    .screen-flash.pop {
+      animation: flashBang 0.42s ease-out forwards;
+    }
+
+    @keyframes flashBang {
+      0% { opacity: 0.75; }
+      100% { opacity: 0; }
     }
 
     .app {
       width: 100%;
       max-width: 440px;
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      position: relative;
+      gap: 9px;
     }
 
     .card {
       background: var(--card-bg);
       border: 1.5px solid var(--card-border);
       border-radius: 22px;
-      box-shadow: var(--shadow-card);
-      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(10px);
     }
 
-    /* Header */
-    .header {
-      padding: 12px 14px;
+    .hidden { display: none !important; }
+
+    /* =========================================
+       1. HOME / START SCREEN (BIG & INTUITIVE!)
+       ========================================= */
+    .home-screen {
+      min-height: calc(100vh - 32px);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      justify-content: center;
+      gap: 14px;
+      padding: 6px 0;
+      animation: fadeSlideUp 0.3s ease;
     }
 
-    .header-top {
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-card {
+      padding: 22px 18px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-emblem {
+      width: 86px;
+      height: 86px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #ffffff, var(--accent-soft));
+      border: 3.5px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      box-shadow: 0 12px 28px var(--accent-glow), inset 0 2px 0 #ffffff;
+      position: relative;
+      animation: heroFloat 2.6s ease-in-out infinite;
+    }
+
+    .hero-emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 24px;
+    }
+
+    .hero-emblem-badge {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      font-size: 26px;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.2));
+    }
+
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 950;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .hero-sub {
+      margin: -4px 0 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .home-theme-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+      background: var(--surface-soft);
+      padding: 5px;
+      border-radius: 18px;
+      border: 1.5px solid var(--card-border);
+    }
+
+    .home-theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 900;
+      padding: 10px 8px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .home-theme-btn.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+
+    .home-diff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+
+    .home-diff-card {
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 16px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .home-diff-card strong {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .home-diff-card span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .home-diff-card.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px var(--accent-glow);
+    }
+
+    .home-diff-card.active strong {
+      color: var(--accent-text);
+    }
+
+    /* HUGE GLOSSY START BUTTON */
+    .mega-start-btn {
+      width: 100%;
+      border: none;
+      background: linear-gradient(180deg, #ff70a6 0%, var(--accent) 55%, var(--accent-dark) 100%);
+      color: #ffffff;
+      font-size: 21px;
+      font-weight: 950;
+      letter-spacing: -0.01em;
+      padding: 18px 20px;
+      border-radius: 22px;
+      cursor: pointer;
+      box-shadow: 0 7px 0 var(--accent-dark), 0 14px 28px var(--accent-glow), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      animation: startPulse 2.2s ease-in-out infinite;
+      transition: transform 0.08s ease;
+    }
+
+    [data-theme="idol"] .mega-start-btn {
+      background: linear-gradient(180deg, #9d75ff 0%, var(--accent) 55%, var(--accent-dark) 100%);
+    }
+
+    .mega-start-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-22deg);
+      animation: shineSweep 2.6s ease-in-out infinite;
+    }
+
+    @keyframes shineSweep {
+      0%, 55% { left: -80%; }
+      100% { left: 140%; }
+    }
+
+    @keyframes startPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.022); }
+    }
+
+    .mega-start-btn:active {
+      animation: none;
+      transform: translateY(5px) scale(0.985);
+      box-shadow: 0 2px 0 var(--accent-dark), 0 6px 14px var(--accent-glow);
+    }
+
+    .home-sub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+
+    .home-action-btn {
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 18px;
+      padding: 12px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.05);
+      transition: transform 0.1s ease;
+      color: var(--text-main);
+    }
+
+    .home-action-btn:active {
+      transform: translateY(2px);
+    }
+
+    .home-action-btn .emoji { font-size: 22px; }
+    .home-action-btn .label { font-size: 12px; font-weight: 900; }
+    .home-action-btn .sub { font-size: 10.5px; font-weight: 700; color: var(--text-muted); }
+
+    .home-stats-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-    }
-
-    .title-wrap h1 {
-      margin: 0;
-      font-size: 19px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .title-wrap p {
-      margin: 2px 0 0;
+      padding: 10px 14px;
       font-size: 12px;
+      font-weight: 800;
       color: var(--text-muted);
-      font-weight: 600;
     }
 
-    .icon-row {
+    /* =========================================
+       2. PLAY SCREEN (CLEAN & DOPAMINE-PACKED!)
+       ========================================= */
+    .play-screen {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      animation: fadeSlideUp 0.22s ease;
+    }
+
+    .top-bar {
+      padding: 8px 10px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 6px;
-      flex-shrink: 0;
     }
 
     .pill-btn {
@@ -142,13 +401,13 @@
       padding: 0 10px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 850;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 4px;
       cursor: pointer;
-      transition: transform 0.1s ease, filter 0.12s ease;
+      transition: transform 0.1s ease;
     }
 
     .pill-btn.icon-only {
@@ -159,60 +418,22 @@
 
     .pill-btn.primary {
       background: var(--accent);
-      color: #ffffff;
+      color: #fff;
       border-color: transparent;
       box-shadow: 0 3px 0 var(--accent-dark);
     }
 
-    .pill-btn:active {
-      transform: translateY(1px) scale(0.96);
-    }
-
-    .header-sub {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--card-border);
-    }
-
-    .theme-switch {
-      display: inline-flex;
-      background: var(--surface-soft);
-      border: 1.5px solid var(--card-border);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 3px;
-    }
-
-    .theme-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 800;
-      padding: 5px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      white-space: nowrap;
-    }
-
-    .theme-btn.active {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-    }
+    .pill-btn:active { transform: translateY(1px) scale(0.96); }
 
     .heart-timer {
       border: 1.5px solid var(--card-border);
       background: var(--accent-soft);
       color: var(--accent-text);
       border-radius: 999px;
-      padding: 5px 10px;
+      padding: 0 10px;
+      height: 34px;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 900;
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -220,44 +441,60 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Cheerleader Card */
-    .cheer {
-      width: 100%;
-      text-align: left;
-      padding: 10px 12px;
+    /* Compact Cheer + Fever + Progress Card */
+    .dopamine-strip {
+      padding: 9px 11px;
       background: var(--cheer-bg);
       display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      transition: transform 0.12s ease;
+      flex-direction: column;
+      gap: 7px;
     }
 
-    .cheer:active {
-      transform: scale(0.985);
+    .cheer-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
     }
 
     .mascot {
-      width: 46px;
-      height: 46px;
-      border-radius: 16px;
-      background: #ffffff;
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: #fff;
       border: 2px solid var(--card-border);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 25px;
+      font-size: 24px;
       flex-shrink: 0;
+      position: relative;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
-      animation: floaty 2.4s ease-in-out infinite;
     }
 
-    @keyframes floaty {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3px); }
+    .mascot.has-photo {
+      padding: 0;
+      border-width: 2.5px;
+      border-color: var(--evo-ring, var(--accent));
     }
 
-    .cheer-body {
+    .mascot-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .mascot-badge {
+      position: absolute;
+      top: -8px;
+      right: -7px;
+      font-size: 15px;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
+    }
+
+    .cheer-text-wrap {
       min-width: 0;
       flex: 1;
     }
@@ -266,117 +503,93 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 900;
       color: var(--accent-text);
-    }
-
-    .cheer-hint {
-      font-weight: 600;
-      opacity: 0.65;
     }
 
     .cheer-msg {
-      margin: 3px 0 0;
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.35;
+      margin: 2px 0 0;
+      font-size: 13px;
+      font-weight: 800;
       color: var(--text-main);
+      line-height: 1.3;
       word-break: keep-all;
     }
 
-    /* Status & Difficulty */
-    .panel {
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
+    /* Progress & Fever Dual Gauges */
+    .gauges-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
       gap: 8px;
     }
 
-    .diff-row {
+    .gauge-box {
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .gauge-head {
+      display: flex;
       justify-content: space-between;
-      gap: 6px;
-    }
-
-    .diff-group {
-      display: flex;
-      gap: 4px;
-    }
-
-    .diff-btn {
-      border: none;
-      background: var(--surface-soft);
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 800;
-      padding: 6px 10px;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: all 0.14s ease;
-    }
-
-    .diff-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 2px 0 var(--accent-dark);
-    }
-
-    .hud-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .hud-box {
-      background: var(--surface-soft);
-      border: 1.5px solid var(--card-border);
-      border-radius: 14px;
-      padding: 6px 4px;
-      text-align: center;
-    }
-
-    .hud-box.btn-box {
-      background: var(--accent-soft);
-      color: var(--accent-text);
-      cursor: pointer;
-      border-color: var(--board-border);
-      transition: transform 0.1s ease;
-    }
-
-    .hud-box.btn-box:active {
-      transform: scale(0.95);
-    }
-
-    .hud-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .hud-box.btn-box .hud-label {
-      color: var(--accent-text);
-    }
-
-    .hud-val {
-      font-size: 15px;
+      font-size: 10.5px;
       font-weight: 900;
-      font-variant-numeric: tabular-nums;
-      margin-top: 1px;
+      color: var(--text-muted);
     }
 
-    /* Classic Windows Minesweeper Frame */
+    .gauge-track {
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      padding: 1px;
+    }
+
+    .gauge-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff85b3, var(--accent));
+      transition: width 0.28s cubic-bezier(0.22, 1.2, 0.36, 1);
+    }
+
+    .gauge-fill.fever {
+      background: linear-gradient(90deg, #ffd166, #ff6b9d, #a855f7);
+      background-size: 200% 100%;
+      animation: feverFlow 1.4s linear infinite;
+    }
+
+    @keyframes feverFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .fever-active .board-wrap {
+      box-shadow: 0 0 0 3px #ffd166, 0 0 28px rgba(255, 190, 60, 0.75);
+    }
+
+    /* Classic Windows Minesweeper Board */
     .board-wrap {
       background: var(--board-bg);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 9px;
       position: relative;
       border-top: 4px solid #ffffff;
       border-left: 4px solid #ffffff;
       border-right: 4px solid var(--cell-hidden-shadow);
       border-bottom: 4px solid var(--cell-hidden-shadow);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
+      transition: box-shadow 0.25s ease;
+    }
+
+    .board-shake {
+      animation: boardPunch 0.3s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    @keyframes boardPunch {
+      0%, 100% { transform: scale(1) translateY(0); }
+      30% { transform: scale(1.022) translateY(-2px); }
+      65% { transform: scale(0.992) translateY(1px); }
     }
 
     .win-topbar {
@@ -394,31 +607,26 @@
 
     .lcd-box {
       background: #1a0c14;
-      color: #ff4d7d;
+      color: var(--lcd-text);
       font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
       font-size: 23px;
       font-weight: 900;
       letter-spacing: 2px;
       line-height: 1;
       padding: 5px 8px;
-      min-width: 62px;
+      min-width: 64px;
       text-align: center;
       border-top: 2px solid #5c3a4a;
       border-left: 2px solid #5c3a4a;
       border-right: 2px solid #ffffff;
       border-bottom: 2px solid #ffffff;
-      text-shadow: 0 0 8px rgba(255, 77, 125, 0.55);
+      text-shadow: 0 0 9px var(--lcd-glow);
       font-variant-numeric: tabular-nums;
     }
 
-    [data-theme="idol"] .lcd-box {
-      color: #c89bff;
-      text-shadow: 0 0 8px rgba(200, 155, 255, 0.6);
-    }
-
     .win-face-btn {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       background: var(--board-bg);
       border-top: 3px solid #ffffff;
       border-left: 3px solid #ffffff;
@@ -427,10 +635,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 26px;
       cursor: pointer;
       padding: 0;
-      overflow: hidden;
     }
 
     .win-face-btn:active {
@@ -447,16 +654,7 @@
       border-right: 3px solid #ffffff;
       border-bottom: 3px solid #ffffff;
       background: var(--cell-hidden-shadow);
-    }
-
-    .board-shake {
-      animation: boardBounce 0.28s ease;
-    }
-
-    @keyframes boardBounce {
-      0%, 100% { transform: scale(1) translateY(0); }
-      30% { transform: scale(1.012) translateY(-1px); }
-      60% { transform: scale(0.994) translateY(1px); }
+      position: relative;
     }
 
     .board {
@@ -487,10 +685,7 @@
       border-bottom: 3px solid var(--cell-hidden-shadow);
     }
 
-    .cell.hidden-tile:hover {
-      filter: brightness(1.04);
-    }
-
+    .cell.hidden-tile:hover { filter: brightness(1.05); }
     .cell.hidden-tile:active {
       border: 1px solid var(--cell-open-border);
       background: var(--cell-open);
@@ -502,49 +697,66 @@
       cursor: default;
     }
 
-    .cell.open-tile.has-num {
-      cursor: pointer;
-    }
+    .cell.open-tile.has-num { cursor: pointer; }
 
     .cell.wave-pop {
-      animation: juicyPop 0.22s ease-out backwards;
+      animation: juicyPop 0.24s cubic-bezier(0.22, 1.45, 0.36, 1) backwards;
     }
 
     @keyframes juicyPop {
-      0% { transform: scale(0.7); opacity: 0.55; }
-      70% { transform: scale(1.06); opacity: 1; }
+      0% { transform: scale(0.5); opacity: 0.4; background: #fff0f6; }
+      70% { transform: scale(1.08); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
     }
 
     .cell.mine-hit {
-      background: #ff2e55 !important;
-      border: 1px solid #b81432 !important;
-      animation: mineShake 0.36s ease;
+      background: #ff254e !important;
+      border: 1px solid #a80d2c !important;
+      animation: mineShake 0.38s ease;
     }
 
-    .cell.wrong-flag {
-      background: #ffd6e0 !important;
-    }
+    .cell.wrong-flag { background: #ffd2de !important; }
 
     @keyframes mineShake {
       0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-3px); }
-      40% { transform: translateX(3px); }
-      60% { transform: translateX(-2px); }
-      80% { transform: translateX(2px); }
+      20% { transform: translateX(-4px); }
+      40% { transform: translateX(4px); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(3px); }
     }
 
     .cell.hint-glow {
-      animation: hintPulse 0.9s ease-in-out 2;
+      animation: hintPulse 0.85s ease-in-out 2;
       z-index: 4;
     }
 
     @keyframes hintPulse {
-      0%, 100% { box-shadow: inset 0 0 0 3px rgba(255, 196, 61, 0.95); }
-      50% { box-shadow: inset 0 0 0 0 rgba(255, 196, 61, 0); }
+      0%, 100% { box-shadow: inset 0 0 0 3px #ffb703; }
+      50% { box-shadow: inset 0 0 0 0 transparent; }
     }
 
-    /* Classic Windows Minesweeper Exact Number Colors */
+    .cell.tut-target {
+      z-index: 5;
+      animation: tutPulse 0.85s ease-in-out infinite !important;
+      box-shadow: inset 0 0 0 3px #ffd166, 0 0 18px rgba(255, 209, 102, 0.95) !important;
+    }
+
+    @keyframes tutPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .cell-avatar {
+      width: 82%;
+      height: 82%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+    }
+
+    /* Classic Windows Minesweeper Exact Colors */
     .num-1 { color: #0000ff; }
     .num-2 { color: #008000; }
     .num-3 { color: #ff0000; }
@@ -555,26 +767,24 @@
     .num-8 { color: #666666; }
 
     .size-5 { font-size: 26px; }
-    .size-6 { font-size: 22px; }
-    .size-8 { font-size: 19px; }
     .size-9 { font-size: 18px; }
-    .size-10 { font-size: 16px; }
     .size-12 { font-size: 14px; }
     .size-14 { font-size: 12px; }
 
-    /* Combo Floating Toast */
+    /* Big Dopamine Combo Callout */
     .combo-toast {
       position: absolute;
       left: 50%;
-      top: 14%;
-      transform: translateX(-50%) scale(0.7);
-      background: var(--accent);
+      top: 16%;
+      transform: translateX(-50%) scale(0.6);
+      background: linear-gradient(90deg, #ff4785, #ff9f1c);
       color: #fff;
-      font-size: 14px;
-      font-weight: 900;
-      padding: 7px 14px;
+      font-size: 16px;
+      font-weight: 950;
+      padding: 8px 16px;
       border-radius: 999px;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+      border: 2px solid #fff;
+      box-shadow: 0 10px 24px rgba(255, 71, 133, 0.45);
       pointer-events: none;
       opacity: 0;
       z-index: 30;
@@ -582,353 +792,25 @@
     }
 
     .combo-toast.show {
-      animation: toastPop 0.95s ease forwards;
+      animation: comboBurst 1.05s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
     }
 
-    @keyframes toastPop {
-      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.7); }
-      20% { opacity: 1; transform: translate(-50%, -6px) scale(1.08); }
+    @keyframes comboBurst {
+      0% { opacity: 0; transform: translate(-50%, 14px) scale(0.55) rotate(-4deg); }
+      22% { opacity: 1; transform: translate(-50%, -8px) scale(1.12) rotate(2deg); }
       75% { opacity: 1; transform: translate(-50%, -18px) scale(1); }
-      100% { opacity: 0; transform: translate(-50%, -32px) scale(0.95); }
+      100% { opacity: 0; transform: translate(-50%, -38px) scale(0.92); }
     }
 
-    /* Mode Bar (Bottom App Control) */
-    .mode-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .mode-btn {
-      border: 1.5px solid var(--card-border);
-      background: var(--card-bg);
-      color: var(--text-main);
-      border-radius: 18px;
-      padding: 11px 10px;
-      font-size: 14px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      cursor: pointer;
-      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.06);
-      transition: all 0.12s ease;
-    }
-
-    .mode-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 4px 0 var(--accent-dark);
-    }
-
-    .mode-btn:active {
-      transform: translateY(2px);
-    }
-
-    .footer-tip {
-      text-align: center;
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin: 2px 0 0;
-      line-height: 1.4;
-    }
-
-    /* Result Overlay inside board */
-    .result-overlay {
-      position: absolute;
-      inset: 0;
-      border-radius: 23px;
-      background: rgba(255, 248, 252, 0.8);
-      backdrop-filter: blur(3px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 25;
-    }
-
-    .result-box {
-      width: 100%;
-      max-width: 300px;
-      background: #fff;
-      border: 2.5px solid var(--board-border);
-      border-radius: 22px;
-      padding: 18px 16px;
-      text-align: center;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .result-box h2 {
-      margin: 0;
-      font-size: 19px;
-      font-weight: 900;
-    }
-
-    .result-box p {
-      margin: 0;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      font-weight: 600;
-      line-height: 1.4;
-    }
-
-    .reward-badge {
-      background: var(--accent-soft);
-      color: var(--accent-text);
-      border: 1.5px solid var(--card-border);
-      border-radius: 14px;
-      padding: 8px 10px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .rank-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      margin: 0 auto;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 900;
-      background: linear-gradient(90deg, #ffe066, #ffb347);
-      color: #5c3400;
-      box-shadow: 0 3px 10px rgba(255, 179, 71, 0.35);
-    }
-
-    .result-stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-    }
-
-    .stat-mini {
-      background: var(--surface-soft);
-      border: 1.5px solid var(--card-border);
-      border-radius: 12px;
-      padding: 6px 8px;
-      text-align: center;
-    }
-
-    .stat-mini-label {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .stat-mini-val {
-      font-size: 14px;
-      font-weight: 900;
-      color: var(--text-main);
-      margin-top: 1px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .gacha-box {
-      background: linear-gradient(135deg, #fff5d6, #ffe8f3);
-      border: 2px dashed #ff9bb8;
-      border-radius: 16px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .gacha-title {
-      font-size: 11.5px;
-      font-weight: 900;
-      color: var(--accent-text);
-    }
-
-    .gacha-reel {
-      background: #fff;
-      border: 2px solid var(--board-border);
-      border-radius: 12px;
-      padding: 9px 8px;
-      font-size: 13.5px;
-      font-weight: 900;
-      color: var(--text-main);
-      min-height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.12s ease;
-    }
-
-    .gacha-reel.spinning {
-      animation: reelTick 0.12s ease-in-out infinite alternate;
-    }
-
-    @keyframes reelTick {
-      0% { transform: scale(0.97) translateY(-1px); }
-      100% { transform: scale(1.03) translateY(1px); }
-    }
-
-    .gacha-btn {
-      border: none;
-      background: linear-gradient(90deg, #ff6b9d, #ff8fab);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 900;
-      padding: 8px 12px;
-      border-radius: 11px;
-      cursor: pointer;
-      box-shadow: 0 3px 0 #d63d73;
-    }
-
-    .gacha-btn:disabled {
-      opacity: 0.65;
-      cursor: default;
-    }
-
-    .result-actions {
-      display: flex;
-      gap: 6px;
-    }
-
-    .share-btn {
-      flex: 1;
-      border: 1.5px solid var(--card-border);
-      background: #fee500;
-      color: #3c1e1e;
-      font-size: 12.5px;
-      font-weight: 900;
-      padding: 10px 8px;
-      border-radius: 14px;
-      cursor: pointer;
-      box-shadow: 0 3px 0 #d9c000;
-    }
-
-    .share-btn:active {
-      transform: translateY(2px);
-    }
-
-    .cta-btn {
-      border: none;
-      background: var(--accent);
-      color: #fff;
-      font-size: 14.5px;
-      font-weight: 900;
-      padding: 11px 14px;
-      border-radius: 15px;
-      cursor: pointer;
-      box-shadow: 0 4px 0 var(--accent-dark);
-    }
-
-    .cta-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 var(--accent-dark);
-    }
-
-    /* Baby Photo Wallpaper & Mascot Evolution */
-    .bg-photo-layer {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-size: cover;
-      background-position: center;
-      opacity: 0;
-      filter: blur(18px) saturate(1.15);
-      transform: scale(1.08);
-      transition: opacity 0.4s ease;
-    }
-
-    .app {
-      z-index: 1;
-    }
-
-    .mascot {
-      position: relative;
-      overflow: visible;
-    }
-
-    .mascot.has-photo {
-      padding: 0;
-      border-width: 3px;
-      border-color: var(--evo-ring, var(--accent));
-      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8), 0 6px 16px rgba(0, 0, 0, 0.14);
-    }
-
-    .mascot-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 13px;
-      display: block;
-    }
-
-    .mascot-badge {
-      position: absolute;
-      top: -9px;
-      right: -8px;
-      font-size: 16px;
-      line-height: 1;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
-      animation: badgeWiggle 2.2s ease-in-out infinite;
-    }
-
-    @keyframes badgeWiggle {
-      0%, 100% { transform: rotate(-6deg) scale(1); }
-      50% { transform: rotate(8deg) scale(1.1); }
-    }
-
-    .evo-bar-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 5px;
-    }
-
-    .evo-track {
-      flex: 1;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.08);
-      overflow: hidden;
-    }
-
-    .evo-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--accent);
-      transition: width 0.4s ease;
-    }
-
-    .evo-text {
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--accent-text);
-      white-space: nowrap;
-    }
-
-    /* Playable Tutorial Target & Banner */
-    .cell.tut-target {
-      z-index: 5;
-      animation: tutTargetPulse 0.9s ease-in-out infinite !important;
-      box-shadow: 0 0 0 3px #ffd166, 0 0 18px rgba(255, 209, 102, 0.9), 0 3px 0 var(--cell-hidden-shadow) !important;
-    }
-
-    @keyframes tutTargetPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.07); }
-    }
-
+    /* Tutorial Live Guide Banner */
     .tut-banner {
-      background: linear-gradient(90deg, #fff6d6, #ffeef6);
+      background: linear-gradient(90deg, #fff5cc, #ffe6f2);
       border: 2px solid #ffd166;
-      color: #5b3b00;
-      border-radius: 14px;
-      padding: 8px 11px;
+      color: #5c3700;
+      border-radius: 12px;
+      padding: 8px 10px;
       font-size: 12.5px;
-      font-weight: 800;
+      font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -936,121 +818,270 @@
       margin-bottom: 8px;
     }
 
-    .photo-preview-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px;
-      border-radius: 14px;
-      background: #fff;
-      border: 1.5px solid var(--card-border);
-    }
-
-    .photo-preview-thumb {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      object-fit: cover;
-      border: 2px solid var(--accent);
-      flex-shrink: 0;
-    }
-
-    .cell-avatar {
-      width: 82%;
-      height: 82%;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid #fff;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
-      pointer-events: none;
-    }
-
-    .char-dual {
+    /* Giant Intuitive Bottom Action Bar */
+    .bottom-dock {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.2fr 1.2fr 0.85fr;
       gap: 8px;
     }
 
-    .char-card {
-      background: #fff;
-      border: 1.5px solid var(--card-border);
-      border-radius: 16px;
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      text-align: center;
-    }
-
-    .char-avatar-prev {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2.5px solid var(--accent);
-      background: var(--surface-soft);
+    .dock-btn {
+      border: 2px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 13px 6px;
+      font-size: 14.5px;
+      font-weight: 950;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.07);
+      transition: all 0.1s ease;
     }
 
-    .slot-row {
+    .dock-btn.active {
+      background: linear-gradient(180deg, #ff70a6, var(--accent));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 5px 0 var(--accent-dark), 0 8px 18px var(--accent-glow);
+    }
+
+    [data-theme="idol"] .dock-btn.active {
+      background: linear-gradient(180deg, #9d75ff, var(--accent));
+    }
+
+    .dock-btn.hint-dock {
+      background: linear-gradient(180deg, #fff9db, #ffe8a3);
+      border-color: #f5c242;
+      color: #6b4300;
+      box-shadow: 0 4px 0 #d9a11e;
+    }
+
+    .dock-btn:active { transform: translateY(3px); }
+
+    .quick-diff-bar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: 6px;
-      font-size: 12px;
-      font-weight: 800;
     }
 
-    .slot-btns {
-      display: inline-flex;
-      gap: 4px;
-    }
-
-    .slot-chip {
+    .mini-diff-btn {
       border: 1.5px solid var(--card-border);
-      background: #fff;
+      background: var(--card-bg);
       color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 850;
+      padding: 5px 10px;
       border-radius: 999px;
-      padding: 3px 9px;
-      font-size: 11px;
-      font-weight: 800;
       cursor: pointer;
     }
 
-    .slot-chip.active {
+    .mini-diff-btn.active {
       background: var(--accent);
       color: #fff;
       border-color: transparent;
     }
 
-    /* Modals */
-    .modal-backdrop {
+    /* =========================================
+       3. VICTORY JACKPOT / RESULT OVERLAY
+       ========================================= */
+    .result-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(30, 15, 35, 0.48);
-      backdrop-filter: blur(3px);
+      background: rgba(28, 10, 28, 0.56);
+      backdrop-filter: blur(5px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 60;
+      z-index: 65;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .result-box {
+      width: 100%;
+      max-width: 360px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fff;
+      border: 3px solid var(--accent);
+      border-radius: 28px;
+      padding: 20px 16px 18px;
+      text-align: center;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: cardSlam 0.34s cubic-bezier(0.2, 1.35, 0.35, 1);
+    }
+
+    @keyframes cardSlam {
+      0% { transform: scale(0.75) translateY(20px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .rank-stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin: 0 auto;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 950;
+      background: linear-gradient(90deg, #ffe066, #ff9f1c);
+      color: #522900;
+      box-shadow: 0 5px 14px rgba(255, 159, 28, 0.45);
+      animation: stampPop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+    }
+
+    @keyframes stampPop {
+      0% { transform: scale(2.1) rotate(-14deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .result-box h2 { margin: 0; font-size: 21px; font-weight: 950; }
+    .result-box p { margin: 0; font-size: 12.5px; color: var(--text-muted); font-weight: 700; }
+
+    .result-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .stat-mini {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--card-border);
+      border-radius: 14px;
+      padding: 8px 6px;
+    }
+
+    .stat-mini-label { font-size: 11px; font-weight: 800; color: var(--text-muted); }
+    .stat-mini-val { font-size: 16px; font-weight: 950; color: var(--text-main); margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    .gacha-box {
+      background: linear-gradient(135deg, #fff5d6, #ffe6f2);
+      border: 2.5px dashed #ff8cb2;
+      border-radius: 18px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .gacha-title { font-size: 12px; font-weight: 950; color: var(--accent-text); }
+
+    .gacha-reel {
+      background: #fff;
+      border: 2px solid var(--accent);
+      border-radius: 13px;
+      padding: 10px 8px;
+      font-size: 14.5px;
+      font-weight: 950;
+      color: var(--text-main);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gacha-reel.spinning { animation: reelTick 0.11s ease-in-out infinite alternate; }
+    @keyframes reelTick {
+      0% { transform: scale(0.96) translateY(-1px); }
+      100% { transform: scale(1.04) translateY(1px); }
+    }
+
+    .gacha-btn {
+      border: none;
+      background: linear-gradient(90deg, #ff4785, #ff8fab);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 950;
+      padding: 10px 12px;
+      border-radius: 13px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #c91e5b;
+    }
+    .gacha-btn:disabled { opacity: 0.7; cursor: default; }
+
+    .reward-badge {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1.5px solid var(--card-border);
+      border-radius: 14px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-weight: 900;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .share-btn {
+      flex: 1;
+      border: none;
+      background: #fee500;
+      color: #3c1e1e;
+      font-size: 13.5px;
+      font-weight: 950;
+      padding: 13px 8px;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #cfb600;
+    }
+
+    .cta-btn {
+      border: none;
+      background: linear-gradient(180deg, #ff70a6, var(--accent));
+      color: #fff;
+      font-size: 15.5px;
+      font-weight: 950;
+      padding: 13px 14px;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--accent-dark);
+    }
+
+    [data-theme="idol"] .cta-btn {
+      background: linear-gradient(180deg, #9d75ff, var(--accent));
+    }
+
+    .cta-btn:active, .share-btn:active { transform: translateY(2px); }
+
+    /* =========================================
+       4. MODALS (CUSTOMIZE & ALBUM)
+       ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 12, 32, 0.52);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 70;
     }
 
     .modal-card {
       width: 100%;
-      max-width: 390px;
+      max-width: 396px;
       max-height: 88vh;
       overflow-y: auto;
       background: #fff;
       border: 2px solid var(--card-border);
       border-radius: 26px;
       padding: 18px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.24);
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -1062,27 +1093,16 @@
       justify-content: space-between;
       gap: 8px;
     }
-
-    .modal-head h3 {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 900;
-    }
-
-    .modal-head p {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
+    .modal-head h3 { margin: 0; font-size: 17px; font-weight: 950; }
+    .modal-head p { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); font-weight: 700; }
 
     .close-btn {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 999px;
       border: 1.5px solid var(--card-border);
       background: var(--surface-soft);
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 900;
       color: var(--text-main);
       cursor: pointer;
@@ -1117,17 +1137,35 @@
       color: var(--text-main);
       outline: none;
     }
+    .text-input:focus { border-color: var(--accent); }
 
-    .text-input:focus {
-      border-color: var(--accent);
-    }
-
-    .picker-row {
+    .char-dual { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .char-card {
+      background: #fff;
+      border: 1.5px solid var(--card-border);
+      border-radius: 16px;
+      padding: 8px;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: center;
       gap: 6px;
+      text-align: center;
     }
 
+    .char-avatar-prev {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2.5px solid var(--accent);
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      overflow: hidden;
+    }
+
+    .picker-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .em-chip {
       height: 36px;
       min-width: 36px;
@@ -1142,16 +1180,22 @@
       align-items: center;
       justify-content: center;
     }
+    .em-chip.active { background: var(--accent); color: #fff; border-color: transparent; }
+    .em-chip.text-chip { font-size: 12px; }
 
-    .em-chip.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: transparent;
+    .slot-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 800; }
+    .slot-btns { display: inline-flex; gap: 4px; }
+    .slot-chip {
+      border: 1.5px solid var(--card-border);
+      background: #fff;
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
     }
-
-    .em-chip.text-chip {
-      font-size: 12px;
-    }
+    .slot-chip.active { background: var(--accent); color: #fff; border-color: transparent; }
 
     .coupon-chip {
       display: inline-flex;
@@ -1167,12 +1211,7 @@
       cursor: pointer;
     }
 
-    .sticker-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
+    .sticker-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .sticker-card {
       border-radius: 16px;
       padding: 10px 6px;
@@ -1184,94 +1223,33 @@
       align-items: center;
       gap: 4px;
     }
+    .sticker-card.owned { background: var(--accent-soft); border-color: var(--accent); }
+    .sticker-card.locked { opacity: 0.45; }
 
-    .sticker-card.owned {
-      background: var(--accent-soft);
-      border-color: var(--board-border);
-    }
-
-    .sticker-card.locked {
-      opacity: 0.48;
-    }
-
-    /* Tutorial Mini Board */
-    .tut-dots {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .tut-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--card-border);
-      transition: all 0.2s ease;
-    }
-
-    .tut-dot.active {
-      width: 22px;
-      background: var(--accent);
-    }
-
-    .tut-mini-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 54px);
-      gap: 6px;
-      justify-content: center;
-      margin: 6px auto;
-    }
-
-    .tut-cell {
-      width: 54px;
-      height: 54px;
-      border-radius: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      font-weight: 900;
-      border: 1.5px solid var(--cell-open-border);
-      background: #fff;
-      cursor: pointer;
-    }
-
-    .tut-cell.hidden {
-      background: var(--cell-hidden);
-      border-color: rgba(255, 255, 255, 0.8);
-      box-shadow: 0 3px 0 var(--cell-hidden-shadow);
-    }
-
-    .tut-cell.glow {
-      animation: hintPulse 0.9s ease-in-out infinite;
-    }
-
-    /* Particle & Confetti Layer */
+    /* FX Layer */
     #fx-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
       overflow: hidden;
-      z-index: 80;
+      z-index: 85;
     }
 
     .fx-burst {
       position: fixed;
-      font-size: 16px;
+      font-size: 18px;
       pointer-events: none;
-      animation: burstOut 0.65s ease-out forwards;
-      will-change: transform, opacity;
+      animation: burstOut 0.68s ease-out forwards;
     }
 
     @keyframes burstOut {
-      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
-      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot)); opacity: 0; }
+      0% { transform: translate(-50%, -50%) scale(0.45); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.2) rotate(var(--rot)); opacity: 0; }
     }
 
     .petal {
       position: absolute;
       top: -28px;
-      font-size: 20px;
       animation: fallDown linear forwards;
     }
 
@@ -1280,187 +1258,210 @@
       85% { opacity: 1; }
       100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
     }
-
-    .hidden { display: none !important; }
   </style>
 </head>
 <body data-theme="princess">
+  <div id="bg-photo-layer" class="bg-photo-layer"></div>
+  <div id="screen-flash" class="screen-flash"></div>
   <div id="fx-layer"></div>
 
-  <div id="bg-photo-layer" class="bg-photo-layer"></div>
   <main class="app">
-    <!-- App Header -->
-    <header class="card header">
-      <div class="header-top">
-        <div class="title-wrap">
-          <h1 id="game-title"><span>💖</span><span>팡팡 지뢰찾기</span></h1>
-          <p>시원하게 팡팡 깨는 힐링 미니게임</p>
+
+    <!-- =====================================
+         HOME / START SCREEN (SUPER INTUITIVE)
+         ===================================== -->
+    <section id="home-screen" class="home-screen">
+      <div class="card hero-card">
+        <div id="hero-emblem" class="hero-emblem">💖</div>
+        <h1 id="home-title" class="hero-title">팡팡 지뢰찾기</h1>
+        <p class="hero-sub">클래식 손맛 그대로! 시원하게 터지는 힐링 한 판 ✨</p>
+
+        <!-- Theme Switch -->
+        <div class="home-theme-bar">
+          <button data-theme-btn="princess" class="home-theme-btn active">💖 핑크공주</button>
+          <button data-theme-btn="idol" class="home-theme-btn">💜 최애콘서트</button>
         </div>
-        <div class="icon-row">
-          <button id="tut-btn" class="pill-btn icon-only" title="게임 방법 (튜토리얼)">❓</button>
-          <button id="custom-btn" class="pill-btn primary" title="사진 & 내 맘대로 꾸미기">📸 꾸미기</button>
-          <button id="sound-btn" class="pill-btn icon-only" title="효과음">🔊</button>
-          <button id="album-btn" class="pill-btn" title="스티커함">
-            <span>🎁</span><span id="album-count">0/11</span>
+
+        <!-- Difficulty Picker -->
+        <div class="home-diff-grid">
+          <button data-home-diff="easy" class="home-diff-card active" type="button">
+            <strong>초급</strong>
+            <span>9×9 · 지뢰 10</span>
+          </button>
+          <button data-home-diff="normal" class="home-diff-card" type="button">
+            <strong>중급</strong>
+            <span>12×12 · 지뢰 22</span>
+          </button>
+          <button data-home-diff="hard" class="home-diff-card" type="button">
+            <strong>고급</strong>
+            <span>14×14 · 지뢰 35</span>
           </button>
         </div>
-      </div>
 
-      <div class="header-sub">
-        <div class="theme-switch">
-          <button data-theme-btn="princess" class="theme-btn active">💖 핑크공주</button>
-          <button data-theme-btn="idol" class="theme-btn">💜 최애콘서트</button>
-        </div>
-        <button id="heart-timer-btn" class="heart-timer" title="하트 충전 타이머 (클릭: 시작/일시정지)">
-          <span id="heart-icon">❤️</span>
-          <span id="heart-timer-text">15:00</span>
-          <span id="heart-timer-reset" title="15분으로 리셋">↻</span>
+        <!-- HUGE START BUTTON -->
+        <button id="mega-start-btn" class="mega-start-btn" type="button">
+          <span>▶</span>
+          <span>게임 시작하기!</span>
         </button>
       </div>
-    </header>
 
-    <!-- Cheerleader Card (with Baby Photo Evolution!) -->
-    <button id="cheer-card" type="button" class="card cheer">
-      <div id="mascot-wrap" class="mascot">👧</div>
-      <div class="cheer-body">
-        <div class="cheer-head">
-          <span id="cheer-name">👧 딸래미 응원단</span>
-          <span class="cheer-hint">눌러서 응원 바꾸기 ▸</span>
-        </div>
-        <p id="cheer-msg" class="cheer-msg">엄마 파이팅! 첫 칸은 무조건 시원하게 팡 열려요 💕</p>
-        <div id="evo-bar-wrap" class="evo-bar-wrap hidden">
-          <div class="evo-track"><div id="evo-fill" class="evo-fill" style="width:0%"></div></div>
-          <span id="evo-text" class="evo-text">Lv.1 새싹 요정</span>
-        </div>
-      </div>
-    </button>
-
-    <!-- Difficulty & HUD -->
-    <section class="card panel">
-      <div class="diff-row">
-        <div class="diff-group">
-          <button data-diff="tutorial" class="diff-btn">🎓 연습</button>
-          <button data-diff="easy" class="diff-btn active">초급 9×9</button>
-          <button data-diff="normal" class="diff-btn">중급 12×12</button>
-          <button data-diff="hard" class="diff-btn">고급 14×14</button>
-        </div>
-        <button id="restart-btn" class="pill-btn">🔄 새 판</button>
-      </div>
-
-      <div class="hud-grid">
-        <div class="hud-box">
-          <div id="hud-mine-label" class="hud-label">남은 🐛</div>
-          <div id="hud-mines" class="hud-val">10</div>
-        </div>
-        <div class="hud-box">
-          <div class="hud-label">시간 ⏱️</div>
-          <div id="hud-time" class="hud-val">00:00</div>
-        </div>
-        <button id="hint-btn" class="hud-box btn-box" type="button">
-          <div class="hud-label">힌트 🔍</div>
-          <div id="hud-hints" class="hud-val">3</div>
+      <!-- 3 Clear Sub Actions -->
+      <div class="home-sub-grid">
+        <button id="home-tut-btn" class="home-action-btn" type="button">
+          <span class="emoji">🎓</span>
+          <span class="label">30초 연습</span>
+          <span class="sub">처음이면 추천!</span>
         </button>
+        <button id="home-custom-btn" class="home-action-btn" type="button">
+          <span class="emoji">📸</span>
+          <span class="label">가족 꾸미기</span>
+          <span class="sub">아기·남편 사진</span>
+        </button>
+        <button id="home-album-btn" class="home-action-btn" type="button">
+          <span class="emoji">🎁</span>
+          <span class="label">스티커함</span>
+          <span id="home-album-count" class="sub">0 / 11 수집</span>
+        </button>
+      </div>
+
+      <div class="card home-stats-strip">
+        <span id="home-wins-text">🏆 총 0회 클리어</span>
+        <span id="home-evo-text">🍼 Lv.1 새싹 요정</span>
       </div>
     </section>
 
-    <!-- Classic Windows Minesweeper Board -->
-    <section id="board-wrap" class="board-wrap">
-      <div id="tut-banner" class="tut-banner hidden">
-        <span id="tut-banner-text">반짝이는 칸을 눌러보세요!</span>
-        <button id="tut-banner-action" type="button" class="pill-btn" style="height:26px;font-size:11px;">나가기</button>
-      </div>
+    <!-- =====================================
+         PLAY SCREEN (FOCUSED & JUICY)
+         ===================================== -->
+    <section id="play-screen" class="play-screen hidden">
+      <!-- Slim Top Bar -->
+      <header class="card top-bar">
+        <button id="back-home-btn" class="pill-btn" type="button">🏠 홈</button>
+        <div style="display:flex;align-items:center;gap:5px;">
+          <button id="heart-timer-btn" class="heart-timer" type="button" title="하트 충전 타이머">
+            <span id="heart-icon">❤️</span>
+            <span id="heart-timer-text">15:00</span>
+            <span id="heart-timer-reset" title="리셋">↻</span>
+          </button>
+          <button id="play-custom-btn" class="pill-btn icon-only" type="button" title="꾸미기">📸</button>
+          <button id="play-album-btn" class="pill-btn icon-only" type="button" title="스티커함">🎁</button>
+          <button id="sound-btn" class="pill-btn icon-only" type="button" title="효과음">🔊</button>
+        </div>
+      </header>
 
-      <div class="win-topbar">
-        <div id="win-counter" class="lcd-box">010</div>
-        <button id="win-face" type="button" class="win-face-btn" title="클릭하면 새 게임!">😊</button>
-        <div id="win-timer" class="lcd-box">000</div>
-      </div>
-
-      <div class="board-inset">
-        <div id="combo-toast" class="combo-toast">팡! 8칸 연쇄! ✨</div>
-        <div id="board" class="board"></div>
-      </div>
-
-      <div id="result-overlay" class="result-overlay hidden">
-        <div class="result-box">
-          <div id="result-emoji" style="font-size: 38px;">🎉</div>
-          <div id="result-rank" class="rank-pill hidden">🏆 등급 S</div>
-          <h2 id="result-title">완벽 클리어!!</h2>
-          <p id="result-desc"></p>
-
-          <div id="result-stats" class="result-stats hidden">
-            <div class="stat-mini">
-              <div class="stat-mini-label">⏱️ 클리어 타임</div>
-              <div id="stat-time" class="stat-mini-val">00:00</div>
+      <!-- Cheerleader + Clear Progress + Fever Gauge -->
+      <section class="card dopamine-strip">
+        <div id="cheer-card" class="cheer-row">
+          <div id="mascot-wrap" class="mascot">👧</div>
+          <div class="cheer-text-wrap">
+            <div class="cheer-head">
+              <span id="cheer-name">👧 딸래미 응원단</span>
+              <span id="evo-badge-mini" style="opacity:0.75;">터치해서 응원 변경</span>
             </div>
-            <div class="stat-mini">
-              <div class="stat-mini-label">🔥 최대 연쇄</div>
-              <div id="stat-combo" class="stat-mini-val">0칸</div>
-            </div>
-            <div class="stat-mini">
-              <div class="stat-mini-label">🖱️ 클릭 수</div>
-              <div id="stat-clicks" class="stat-mini-val">0회</div>
-            </div>
-            <div class="stat-mini">
-              <div class="stat-mini-label">🔍 힌트 사용</div>
-              <div id="stat-hints" class="stat-mini-val">노힌트!</div>
-            </div>
-          </div>
-
-          <div id="gacha-box" class="gacha-box hidden">
-            <div class="gacha-title">🎰 승리 특전! 남편/행운 보상 뽑기</div>
-            <div id="gacha-reel" class="gacha-reel">❓ 버튼을 눌러 뽑아보세요!</div>
-            <button id="gacha-spin-btn" type="button" class="gacha-btn">🎲 보상 뽑기!</button>
-          </div>
-
-          <div id="result-reward" class="reward-badge hidden"></div>
-          <div class="result-actions">
-            <button id="result-share-btn" type="button" class="share-btn hidden">📋 결과 공유</button>
-            <button id="result-retry-btn" class="cta-btn" style="flex:1.2;">한 판 더! ✨</button>
+            <p id="cheer-msg" class="cheer-msg">엄마 파이팅! 첫 칸은 무조건 시원하게 팡 열려요 💕</p>
           </div>
         </div>
+
+        <div class="gauges-row">
+          <div class="gauge-box">
+            <div class="gauge-head">
+              <span>🎯 클리어 진행도</span>
+              <span id="prog-text">0%</span>
+            </div>
+            <div class="gauge-track"><div id="prog-fill" class="gauge-fill" style="width:0%"></div></div>
+          </div>
+          <div class="gauge-box">
+            <div class="gauge-head">
+              <span>🔥 피버 게이지</span>
+              <span id="fever-text">0%</span>
+            </div>
+            <div class="gauge-track"><div id="fever-fill" class="gauge-fill fever" style="width:0%"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Classic Windows Minesweeper Board -->
+      <section id="board-wrap" class="board-wrap">
+        <div id="tut-banner" class="tut-banner hidden">
+          <span id="tut-banner-text">반짝이는 칸을 눌러보세요!</span>
+          <button id="tut-banner-action" type="button" class="pill-btn" style="height:26px;font-size:11px;">본게임 ▶</button>
+        </div>
+
+        <div class="win-topbar">
+          <div id="win-counter" class="lcd-box">010</div>
+          <button id="win-face" type="button" class="win-face-btn" title="클릭하면 새 게임!">😊</button>
+          <div id="win-timer" class="lcd-box">000</div>
+        </div>
+
+        <div class="board-inset">
+          <div id="combo-toast" class="combo-toast">💥 12칸 대폭발!!</div>
+          <div id="board" class="board"></div>
+        </div>
+      </section>
+
+      <!-- Giant Thumb Bottom Controls -->
+      <div class="bottom-dock">
+        <button id="mode-dig" class="dock-btn active" type="button">
+          <span>⛏️</span><span>칸 열기</span>
+        </button>
+        <button id="mode-flag" class="dock-btn" type="button">
+          <span id="mode-flag-icon">💖</span><span>하트 표시</span>
+        </button>
+        <button id="hint-btn" class="dock-btn hint-dock" type="button">
+          <span>🔍</span><span id="hud-hints">3</span>
+        </button>
+      </div>
+
+      <!-- Quick Difficulty Switch -->
+      <div class="quick-diff-bar">
+        <button data-diff="tutorial" class="mini-diff-btn" type="button">🎓 연습</button>
+        <button data-diff="easy" class="mini-diff-btn active" type="button">초급 9×9</button>
+        <button data-diff="normal" class="mini-diff-btn" type="button">중급 12×12</button>
+        <button data-diff="hard" class="mini-diff-btn" type="button">고급 14×14</button>
       </div>
     </section>
-
-    <!-- Mobile Mode Bar -->
-    <div class="mode-bar">
-      <button id="mode-dig" class="mode-btn active" type="button">
-        <span>⛏️</span><span>열기 모드</span>
-      </button>
-      <button id="mode-flag" class="mode-btn" type="button">
-        <span id="mode-flag-icon">💖</span><span>표시 모드</span>
-      </button>
-    </div>
-
-    <p class="footer-tip">
-      💡 열린 <strong>숫자 칸</strong>을 누르면 표시한 개수만큼 주변을 한 번에 <strong>팡!</strong> 열어줘요
-    </p>
   </main>
 
-  <!-- Interactive Tutorial Modal -->
-  <div id="tut-modal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <div class="modal-head">
-        <div>
-          <h3>🎓 30초 컷! 팡팡 튜토리얼</h3>
-          <p id="tut-step-label">1 / 4 단계</p>
+  <!-- Victory / Lose Fullscreen Overlay -->
+  <div id="result-overlay" class="result-overlay hidden">
+    <div class="result-box">
+      <div id="result-emoji" style="font-size: 46px; line-height: 1.1;">🎉</div>
+      <div id="result-rank" class="rank-stamp hidden">🏆 전설의 지뢰 헌터 (SSS)</div>
+      <h2 id="result-title">시원하게 클리어!!</h2>
+      <p id="result-desc"></p>
+
+      <div id="result-stats" class="result-stats hidden">
+        <div class="stat-mini">
+          <div class="stat-mini-label">⏱️ 클리어 타임</div>
+          <div id="stat-time" class="stat-mini-val">00:00</div>
         </div>
-        <button id="tut-close" class="close-btn">✕</button>
+        <div class="stat-mini">
+          <div class="stat-mini-label">🔥 최대 연쇄</div>
+          <div id="stat-combo" class="stat-mini-val">0칸</div>
+        </div>
+        <div class="stat-mini">
+          <div class="stat-mini-label">🖱️ 클릭 수</div>
+          <div id="stat-clicks" class="stat-mini-val">0회</div>
+        </div>
+        <div class="stat-mini">
+          <div class="stat-mini-label">🔍 힌트</div>
+          <div id="stat-hints" class="stat-mini-val">노힌트!</div>
+        </div>
       </div>
 
-      <div id="tut-content" class="section-box" style="text-align:center;"></div>
-
-      <div class="tut-dots" id="tut-dots"></div>
-
-      <label style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--text-muted);font-weight:700;cursor:pointer;">
-        <input id="tut-dont-show" type="checkbox" />
-        다음에 시작할 땐 자동으로 안 열기
-      </label>
-
-      <div style="display:flex;gap:8px;">
-        <button id="tut-prev" class="pill-btn" style="flex:1;height:40px;">← 이전</button>
-        <button id="tut-next" class="cta-btn" style="flex:2;padding:9px 12px;">다음 →</button>
+      <div id="gacha-box" class="gacha-box hidden">
+        <div class="gacha-title">🎰 승리 특전! 남편/행운 보상 뽑기</div>
+        <div id="gacha-reel" class="gacha-reel">❓ 눌러서 오늘의 보상 뽑기!</div>
+        <button id="gacha-spin-btn" type="button" class="gacha-btn">🎲 두구두구 보상 뽑기!</button>
       </div>
+
+      <div id="result-reward" class="reward-badge hidden"></div>
+
+      <div class="result-actions">
+        <button id="result-share-btn" type="button" class="share-btn hidden">📋 카톡 자랑</button>
+        <button id="result-retry-btn" class="cta-btn" style="flex:1.35;">▶ 한 판 더 팡팡!</button>
+      </div>
+      <button id="result-home-btn" class="pill-btn" type="button" style="width:100%;height:36px;">🏠 홈으로 가기</button>
     </div>
   </div>
 
@@ -1482,25 +1483,24 @@
     </div>
   </div>
 
-  <!-- Customize Modal -->
+  <!-- Customize Modal (Baby & Dad Photos + 4-in-1) -->
   <div id="custom-modal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <h3>📸 사진 & 내 맘대로 꾸미기</h3>
-          <p>사진을 넣으면 배경·색감·캐릭터가 자동 진화해요 ✨</p>
+          <h3>📸 우리 가족 캐릭터 꾸미기</h3>
+          <p>아기·남편 사진을 넣으면 캐릭터·배경·색감이 자동 변신! ✨</p>
         </div>
         <button id="custom-close" class="close-btn">✕</button>
       </div>
 
       <div class="section-box">
         <div class="field-label">
-          <span>0️⃣ 우리 가족 캐릭터 만들기 (아기 & 남편)</span>
+          <span>0️⃣ 아기 & 남편 캐릭터 만들기</span>
           <span style="color:var(--text-muted);font-weight:600;">🔒 기기내 저장</span>
         </div>
 
         <div class="char-dual">
-          <!-- Baby -->
           <div class="char-card">
             <div id="baby-prev-wrap" class="char-avatar-prev">👶</div>
             <div style="font-size:12px;font-weight:900;">👶 아기 캐릭터</div>
@@ -1512,7 +1512,6 @@
             <div id="baby-deco-row" class="picker-row" style="justify-content:center;gap:3px;"></div>
           </div>
 
-          <!-- Dad -->
           <div class="char-card">
             <div id="dad-prev-wrap" class="char-avatar-prev">👨</div>
             <div style="font-size:12px;font-weight:900;">👨 남편 캐릭터</div>
@@ -1527,7 +1526,6 @@
 
         <div id="photo-evo-banner" class="hidden" style="font-size:11.5px;font-weight:800;color:var(--accent-text);background:#fff;padding:6px 10px;border-radius:10px;border:1px solid var(--card-border);text-align:center;"></div>
 
-        <!-- Element Slot Assignment -->
         <div style="background:#fff;border:1px solid var(--card-border);border-radius:13px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;">
           <div style="font-size:11.5px;font-weight:900;color:var(--text-muted);">🎮 각 요소에 캐릭터 배치하기</div>
           <div class="slot-row">
@@ -1547,7 +1545,7 @@
             </div>
           </div>
           <div class="slot-row">
-            <span>깃발 표시</span>
+            <span>하트 표시</span>
             <div class="slot-btns" data-slot-group="flagSlot">
               <button type="button" data-slot-val="default" class="slot-chip">기본</button>
               <button type="button" data-slot-val="baby" class="slot-chip">👶아기</button>
@@ -1576,12 +1574,12 @@
       <div class="section-box">
         <div class="field-label"><span>3️⃣ 숨은 친구 (지뢰) 아이콘</span></div>
         <div id="mine-picker" class="picker-row"></div>
-        <div class="field-label" style="margin-top:4px;"><span>깃발 표시 아이콘</span></div>
+        <div class="field-label" style="margin-top:4px;"><span>하트 표시 아이콘</span></div>
         <div id="flag-picker" class="picker-row"></div>
       </div>
 
       <div class="section-box">
-        <div class="field-label"><span>4️⃣ 스티커함 쿠폰 추가</span></div>
+        <div class="field-label"><span>4️⃣ 룰렛 & 스티커함 쿠폰 추가</span></div>
         <div style="display:flex;gap:6px;">
           <input id="cust-coupon-name" class="text-input" type="text" maxlength="16" placeholder="예: 남편 설거지 찬스" style="padding:7px 10px;font-size:12.5px;" />
           <button id="cust-coupon-add" class="pill-btn primary" type="button" style="height:auto;">추가</button>
@@ -1595,7 +1593,7 @@
       </div>
 
       <div style="display:flex;gap:8px;">
-        <button id="custom-reset" class="pill-btn" type="button" style="height:42px;">초기화</button>
+        <button id="custom-reset" class="pill-btn" type="button" style="height:44px;">초기화</button>
         <button id="custom-save" class="cta-btn" type="button" style="flex:1;">저장하고 바로 적용 ✨</button>
       </div>
     </div>
@@ -1609,7 +1607,7 @@
         mine: '🐛',
         flag: '💖',
         mineName: '애벌레',
-        themeColor: '#ff6b9d',
+        themeColor: '#ff4785',
         confetti: ['💖', '💗', '💕', '🍓', '👑', '✨'],
         burst: ['💖', '💕', '💗', '✨'],
         persona: 'daughter',
@@ -1640,16 +1638,20 @@
           '우와아~ 한 번에 팡팡!! 엄마 완전 시원해!! ✨',
           '대박!! 엄마 손이 마법 손인가 봐~ 💖',
         ],
+        fever: [
+          '🔥🔥 피버 타임!! 엄마 보너스 힌트 +1 받았어!! 대박!!',
+        ],
+        tension: [
+          '💓 두근두근! 이제 마지막 몇 칸만 남았어 엄마!!',
+        ],
         flag: [
           '찾았다! 여기에 하트 콕! 💖',
           '엄마 눈 완전 매서워~ 들켰네! 😉',
         ],
-        hint: [
-          '내가 돋보기로 안전한 칸 찾아줬지롱! 🔍',
-        ],
+        hint: ['내가 돋보기로 안전한 칸 찾아줬지롱! 🔍'],
         win: [
           '엄마 이겼다!! 하이파이브 짝! ✋💖',
-          '역시 우리 엄마가 1등이야! 최고최고!'
+          '역시 우리 엄마가 1등이야! 보상 룰렛 돌려봐!'
         ],
         lose: [
           '아앗 따끔! 괜찮아 엄마, 바로 다시 팡팡! 💕',
@@ -1668,20 +1670,24 @@
           '와... 방금 연쇄로 깬 거 완전 심쿵인데요? 💖',
           '역시 내 1등 팬! 무대 찢어놨어요 ✨',
         ],
+        fever: [
+          '🔥🔥 앙코르 피버!! 보너스 힌트 +1 선물해 드릴게요 💜',
+        ],
+        tension: [
+          '💓 거의 다 왔어요! 마지막까지 심장 쫄깃하게!',
+        ],
         flag: [
           '표시하는 손길까지 완벽해... 반칙이에요 💜',
           '오, 정확하게 찾아냈네요! 천재 만재!',
         ],
-        hint: [
-          '비밀인데... 반짝이는 저 칸은 안전해요. 쉿! ✨',
-        ],
+        hint: ['비밀인데... 반짝이는 저 칸은 안전해요. 쉿! ✨'],
         win: [
           '클리어 축하해요! 오늘 앙코르는 당신 거예요 🎤💖',
-          '너무 잘해서 반했어요... 다음 콘서트 1열 예약!'
+          '너무 잘해서 반했어요... 보상 룰렛도 돌려봐요!'
         ],
         lose: [
           '어이쿠, 놀랐죠? 괜찮아요, 내가 호~ 해줄게 💜',
-          '한 번 삐끗해도 괜찮아요. 다시 시작해요!'
+          '한 번 삐끗해도 괜찮아요. 바로 다시 시작해요!'
         ],
       }
     };
@@ -1702,6 +1708,13 @@
 
     const MINE_OPTIONS = ['🐛', '👻', '💩', '🦔', '🐝', '🐱', '💣'];
     const FLAG_OPTIONS = ['💖', '💗', '💕', '💜', '🍓', '👑', '⭐'];
+    const DECO_OPTIONS = [
+      { id: 'none', icon: '✨' },
+      { id: 'bunny', icon: '🐰' },
+      { id: 'crown', icon: '👑' },
+      { id: 'ribbon', icon: '💖' },
+      { id: 'sunglasses', icon: '😎' },
+    ];
 
     const DIFFS = {
       tutorial: { rows: 5, cols: 5, mines: 2, label: '연습' },
@@ -1709,6 +1722,13 @@
       normal: { rows: 12, cols: 12, mines: 22, label: '중급' },
       hard: { rows: 14, cols: 14, mines: 35, label: '고급' },
     };
+
+    const EVO_STAGES = [
+      { lv: 1, min: 0, next: 2, badge: '🍼', title: '아기 새싹 요정', ring: '#ff9fc2' },
+      { lv: 2, min: 2, next: 5, badge: '🌷', title: '꽃길 요정', ring: '#ff5c93' },
+      { lv: 3, min: 5, next: 9, badge: '👑', title: '빛나는 공주님', ring: '#f5b700' },
+      { lv: 4, min: 9, next: null, badge: '🦄', title: '전설의 슈퍼스타', ring: '#9b5de5' },
+    ];
 
     const STORE_KEY = 'pop_minesweeper_app_v2';
 
@@ -1725,88 +1745,22 @@
         dadPhoto: '',
         dadRaw: '',
         dadDeco: 'sunglasses',
-        mascotSlot: 'baby', // default | baby | dad
-        mineSlot: 'dad',    // default | baby | dad
-        flagSlot: 'baby',   // default | baby | dad
+        mascotSlot: 'baby',
+        mineSlot: 'dad',
+        flagSlot: 'baby',
         photoHue: null,
         usePhotoPalette: true,
         usePhotoBg: true,
       };
     }
 
-    const DECO_OPTIONS = [
-      { id: 'none', icon: '✨' },
-      { id: 'bunny', icon: '🐰' },
-      { id: 'crown', icon: '👑' },
-      { id: 'ribbon', icon: '💖' },
-      { id: 'sunglasses', icon: '😎' },
-    ];
-
-    function getSlotPhoto(slotKey) {
-      const cust = state.save.custom;
-      const choice = cust[slotKey] || 'default';
-      if (choice === 'baby' && cust.babyPhoto) return cust.babyPhoto;
-      if (choice === 'dad' && cust.dadPhoto) return cust.dadPhoto;
-      return '';
-    }
-
-    function getMineLabel() {
-      const cust = state.save.custom;
-      if (cust.mineSlot === 'dad' && cust.dadPhoto) return '남편';
-      if (cust.mineSlot === 'baby' && cust.babyPhoto) return (cust.daughterName || '아기');
-      return cust.mineEmoji ? '숨은 친구' : THEMES[state.theme].mineName;
-    }
-
-    const EVO_STAGES = [
-      { lv: 1, min: 0, next: 2, badge: '🍼', title: '아기 새싹 요정', ring: '#ff9fc2' },
-      { lv: 2, min: 2, next: 5, badge: '🌷', title: '꽃길 요정', ring: '#ff70a6' },
-      { lv: 3, min: 5, next: 9, badge: '👑', title: '빛나는 공주님', ring: '#f5b700' },
-      { lv: 4, min: 9, next: null, badge: '🦄', title: '전설의 슈퍼스타', ring: '#9b5de5' },
-    ];
-
     function getEvolution(wins) {
       let cur = EVO_STAGES[0];
-      for (const st of EVO_STAGES) {
-        if (wins >= st.min) cur = st;
-      }
-      if (!cur.next) {
-        return { ...cur, pct: 100, label: `Lv.${cur.lv} ${cur.badge} ${cur.title} (MAX!)` };
-      }
+      for (const st of EVO_STAGES) { if (wins >= st.min) cur = st; }
+      if (!cur.next) return { ...cur, pct: 100, label: `Lv.${cur.lv} ${cur.badge} ${cur.title} (MAX!)` };
       const pct = Math.min(100, Math.round(((wins - cur.min) / (cur.next - cur.min)) * 100));
       return { ...cur, pct, remain: cur.next - wins, label: `Lv.${cur.lv} ${cur.badge} ${cur.title}` };
     }
-
-    let state = {
-      theme: 'princess',
-      persona: 'daughter',
-      diff: 'easy',
-      mode: 'dig',
-      soundOn: true,
-      grid: [],
-      rows: 6,
-      cols: 6,
-      mines: 5,
-      firstClick: true,
-      gameOver: false,
-      won: false,
-      flagsLeft: 5,
-      revealedCount: 0,
-      shieldLeft: 2,
-      hintsLeft: 3,
-      elapsed: 0,
-      clicks: 0,
-      maxCombo: 0,
-      hintsUsed: 0,
-      lastRank: 'S',
-      lastGacha: '',
-      timerId: null,
-      heartSeconds: 15 * 60,
-      heartRunning: false,
-      heartTimerId: null,
-      save: loadSave(),
-      tutStep: 0,
-      tutStage: 0, // 0=open wave, 1=flag [0,4], 2=chord [3,3] or finish
-    };
 
     function loadSave() {
       try {
@@ -1817,13 +1771,47 @@
             wins: p.wins || 0,
             stickers: Array.isArray(p.stickers) ? p.stickers : [],
             best: p.best || {},
-            hideTut: !!p.hideTut,
             custom: { ...defaultCustom(), ...(p.custom || {}) },
           };
         }
       } catch (e) {}
-      return { wins: 0, stickers: [], best: {}, hideTut: false, custom: defaultCustom() };
+      return { wins: 0, stickers: [], best: {}, custom: defaultCustom() };
     }
+
+    let state = {
+      screen: 'home', // 'home' | 'play'
+      theme: 'princess',
+      persona: 'daughter',
+      selectedHomeDiff: 'easy',
+      diff: 'easy',
+      mode: 'dig',
+      soundOn: true,
+      grid: [],
+      rows: 9,
+      cols: 9,
+      mines: 10,
+      firstClick: true,
+      gameOver: false,
+      won: false,
+      flagsLeft: 10,
+      revealedCount: 0,
+      hintsLeft: 3,
+      elapsed: 0,
+      clicks: 0,
+      maxCombo: 0,
+      hintsUsed: 0,
+      fever: 0,
+      feverActive: false,
+      tensionTriggered: false,
+      lastRank: 'S',
+      lastGacha: '',
+      timerId: null,
+      heartSeconds: 15 * 60,
+      heartRunning: false,
+      heartTimerId: null,
+      tutStage: 0,
+      save: loadSave(),
+    };
 
     function persistSave() {
       try { localStorage.setItem(STORE_KEY, JSON.stringify(state.save)); } catch (e) {}
@@ -1832,10 +1820,26 @@
     function getActiveMineEmoji() { return state.save.custom.mineEmoji || THEMES[state.theme].mine; }
     function getActiveFlagEmoji() { return state.save.custom.flagEmoji || THEMES[state.theme].flag; }
     function getAllStickers() { return [...STICKERS, ...(state.save.custom.extraStickers || [])]; }
+    function getSlotPhoto(slotKey) {
+      const cust = state.save.custom;
+      const choice = cust[slotKey] || 'default';
+      if (choice === 'baby' && cust.babyPhoto) return cust.babyPhoto;
+      if (choice === 'dad' && cust.dadPhoto) return cust.dadPhoto;
+      return '';
+    }
+    function getMineLabel() {
+      const cust = state.save.custom;
+      if (cust.mineSlot === 'dad' && cust.dadPhoto) return '남편';
+      if (cust.mineSlot === 'baby' && cust.babyPhoto) return (cust.daughterName || '아기');
+      return cust.mineEmoji ? '숨은 친구' : THEMES[state.theme].mineName;
+    }
     function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
     function fmtTime(sec) { return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; }
+    function fmtLcd(n) {
+      const c = Math.max(-99, Math.min(999, n));
+      return c < 0 ? '-' + String(Math.abs(c)).padStart(2, '0') : String(c).padStart(3, '0');
+    }
     function inBounds(r, c) { return r >= 0 && r < state.rows && c >= 0 && c < state.cols; }
-
     function neighbors(r, c) {
       const list = [];
       for (let dr = -1; dr <= 1; dr++) {
@@ -1847,10 +1851,7 @@
       }
       return list;
     }
-
-    function haptic(ms) {
-      try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
-    }
+    function haptic(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
 
     // Audio
     let audioCtx = null;
@@ -1863,7 +1864,6 @@
       if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
       return audioCtx;
     }
-
     function playTone(freq, dur = 0.09, type = 'sine', vol = 0.08, delay = 0) {
       const ctx = ensureAudio();
       if (!ctx) return;
@@ -1873,30 +1873,34 @@
       osc.type = type;
       osc.frequency.setValueAtTime(freq, now);
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(vol, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.01);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start(now);
       osc.stop(now + dur + 0.02);
     }
-
-    const SCALE = [523, 587, 659, 784, 880, 1046];
-    function sfxOpen() { playTone(560, 0.08, 'sine', 0.08); }
+    const SCALE = [523, 587, 659, 784, 880, 1046, 1175];
+    function sfxStart() { [523, 659, 784].forEach((f, i) => playTone(f, 0.14, 'triangle', 0.09, i * 0.06)); }
+    function sfxOpen() { playTone(580, 0.07, 'sine', 0.075); }
     function sfxCascade(count) {
       const steps = Math.min(SCALE.length, Math.max(3, Math.ceil(count / 2)));
-      for (let i = 0; i < steps; i++) {
-        playTone(SCALE[i], 0.11, 'triangle', 0.075, i * 0.045);
-      }
+      for (let i = 0; i < steps; i++) playTone(SCALE[i], 0.12, 'triangle', 0.08, i * 0.04);
     }
-    function sfxFlag(placed) { playTone(placed ? 720 : 420, 0.08, 'triangle', 0.07); }
-    function sfxShield() { playTone(440, 0.1, 'triangle', 0.09, 0); playTone(660, 0.18, 'sine', 0.09, 0.08); }
-    function sfxHint() { playTone(740, 0.08, 'sine', 0.07, 0); playTone(988, 0.15, 'sine', 0.08, 0.06); }
-    function sfxWin() { [523, 659, 784, 1046, 1318].forEach((f, i) => playTone(f, 0.24, 'triangle', 0.09, i * 0.08)); }
-    function sfxLose() { playTone(260, 0.16, 'sawtooth', 0.05, 0); playTone(180, 0.25, 'triangle', 0.07, 0.1); }
+    function sfxFever() { [659, 784, 988, 1318].forEach((f, i) => playTone(f, 0.18, 'triangle', 0.1, i * 0.06)); }
+    function sfxFlag(placed) { playTone(placed ? 740 : 420, 0.08, 'triangle', 0.075); }
+    function sfxHint() { playTone(740, 0.08, 'sine', 0.075, 0); playTone(1046, 0.15, 'sine', 0.08, 0.06); }
+    function sfxWin() { [523, 659, 784, 1046, 1318, 1568].forEach((f, i) => playTone(f, 0.25, 'triangle', 0.095, i * 0.075)); }
+    function sfxLose() { playTone(260, 0.18, 'sawtooth', 0.055, 0); playTone(165, 0.28, 'triangle', 0.08, 0.11); }
 
     // FX
     const fxLayer = document.getElementById('fx-layer');
+    const screenFlash = document.getElementById('screen-flash');
+    function flashScreen() {
+      screenFlash.classList.remove('pop');
+      void screenFlash.offsetWidth;
+      screenFlash.classList.add('pop');
+    }
     function spawnBurstAt(el, count = 6) {
       if (!el) return;
       const rect = el.getBoundingClientRect();
@@ -1908,117 +1912,151 @@
         p.className = 'fx-burst';
         p.textContent = pick(icons);
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
-        const dist = 28 + Math.random() * 34;
+        const dist = 32 + Math.random() * 44;
         p.style.left = `${cx}px`;
         p.style.top = `${cy}px`;
         p.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
-        p.style.setProperty('--dy', `${Math.sin(angle) * dist - 14}px`);
-        p.style.setProperty('--rot', `${(Math.random() - 0.5) * 160}deg`);
+        p.style.setProperty('--dy', `${Math.sin(angle) * dist - 18}px`);
+        p.style.setProperty('--rot', `${(Math.random() - 0.5) * 180}deg`);
         fxLayer.appendChild(p);
-        setTimeout(() => p.remove(), 700);
+        setTimeout(() => p.remove(), 720);
       }
     }
-
-    function launchConfetti() {
+    function launchConfetti(amount = 42) {
       const icons = THEMES[state.theme].confetti;
-      for (let i = 0; i < 34; i++) {
+      for (let i = 0; i < amount; i++) {
         const el = document.createElement('div');
         el.className = 'petal';
         el.textContent = pick(icons);
         el.style.left = `${Math.random() * 100}%`;
-        el.style.animationDuration = `${1.8 + Math.random() * 1.4}s`;
-        el.style.animationDelay = `${Math.random() * 0.4}s`;
-        el.style.fontSize = `${16 + Math.random() * 13}px`;
+        el.style.animationDuration = `${1.7 + Math.random() * 1.5}s`;
+        el.style.animationDelay = `${Math.random() * 0.45}s`;
+        el.style.fontSize = `${17 + Math.random() * 14}px`;
         fxLayer.appendChild(el);
         setTimeout(() => el.remove(), 3600);
       }
     }
 
-    const comboToastEl = document.getElementById('combo-toast');
+    // DOM Refs
+    const homeScreen = document.getElementById('home-screen');
+    const playScreen = document.getElementById('play-screen');
+    const bgPhotoLayer = document.getElementById('bg-photo-layer');
+    const heroEmblem = document.getElementById('hero-emblem');
+    const homeTitle = document.getElementById('home-title');
+    const homeAlbumCount = document.getElementById('home-album-count');
+    const homeWinsText = document.getElementById('home-wins-text');
+    const homeEvoText = document.getElementById('home-evo-text');
+
     const boardWrapEl = document.getElementById('board-wrap');
+    const boardEl = document.getElementById('board');
+    const comboToastEl = document.getElementById('combo-toast');
+    const winCounterEl = document.getElementById('win-counter');
+    const winTimerEl = document.getElementById('win-timer');
+    const winFaceEl = document.getElementById('win-face');
+    const mascotWrapEl = document.getElementById('mascot-wrap');
+    const cheerNameEl = document.getElementById('cheer-name');
+    const cheerMsgEl = document.getElementById('cheer-msg');
+    const evoBadgeMini = document.getElementById('evo-badge-mini');
+    const progText = document.getElementById('prog-text');
+    const progFill = document.getElementById('prog-fill');
+    const feverText = document.getElementById('fever-text');
+    const feverFill = document.getElementById('fever-fill');
+    const hudHints = document.getElementById('hud-hints');
+    const modeFlagIcon = document.getElementById('mode-flag-icon');
+    const tutBanner = document.getElementById('tut-banner');
+    const tutBannerText = document.getElementById('tut-banner-text');
+
+    const resultOverlay = document.getElementById('result-overlay');
+    const resultEmoji = document.getElementById('result-emoji');
+    const resultRankEl = document.getElementById('result-rank');
+    const resultTitle = document.getElementById('result-title');
+    const resultDesc = document.getElementById('result-desc');
+    const resultStatsEl = document.getElementById('result-stats');
+    const statTimeEl = document.getElementById('stat-time');
+    const statComboEl = document.getElementById('stat-combo');
+    const statClicksEl = document.getElementById('stat-clicks');
+    const statHintsEl = document.getElementById('stat-hints');
+    const gachaBoxEl = document.getElementById('gacha-box');
+    const gachaReelEl = document.getElementById('gacha-reel');
+    const gachaSpinBtn = document.getElementById('gacha-spin-btn');
+    const resultReward = document.getElementById('result-reward');
+    const resultShareBtn = document.getElementById('result-share-btn');
+
     let toastTimer = null;
-    function showCombo(count) {
-      const label = count >= 12 ? `대박 시원해!! ${count}칸 연쇄!! 💥` : count >= 7 ? `팡팡!! ${count}칸 연쇄! 🔥` : `시원하게 ${count}칸! ✨`;
-      comboToastEl.textContent = label;
+    function showCombo(text, punch = true) {
+      comboToastEl.textContent = text;
       comboToastEl.classList.remove('show');
       void comboToastEl.offsetWidth;
       comboToastEl.classList.add('show');
-      if (count >= 6) {
+      if (punch) {
         boardWrapEl.classList.remove('board-shake');
         void boardWrapEl.offsetWidth;
         boardWrapEl.classList.add('board-shake');
       }
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => comboToastEl.classList.remove('show'), 1000);
+      toastTimer = setTimeout(() => comboToastEl.classList.remove('show'), 1100);
     }
-
-    // DOM refs
-    const boardEl = document.getElementById('board');
-    const gameTitleEl = document.getElementById('game-title');
-    const cheerNameEl = document.getElementById('cheer-name');
-    const cheerMsgEl = document.getElementById('cheer-msg');
-    const mascotWrapEl = document.getElementById('mascot-wrap');
-    const hudMineLabel = document.getElementById('hud-mine-label');
-    const hudMines = document.getElementById('hud-mines');
-    const hudTime = document.getElementById('hud-time');
-    const hudHints = document.getElementById('hud-hints');
-    const modeFlagIcon = document.getElementById('mode-flag-icon');
-    const resultOverlay = document.getElementById('result-overlay');
-    const resultEmoji = document.getElementById('result-emoji');
-    const resultTitle = document.getElementById('result-title');
-    const resultDesc = document.getElementById('result-desc');
-    const resultReward = document.getElementById('result-reward');
-    const albumCountEl = document.getElementById('album-count');
-
-    const bgPhotoLayer = document.getElementById('bg-photo-layer');
-    const evoBarWrap = document.getElementById('evo-bar-wrap');
-    const evoFill = document.getElementById('evo-fill');
-    const evoText = document.getElementById('evo-text');
-    const tutBanner = document.getElementById('tut-banner');
-    const tutBannerText = document.getElementById('tut-banner-text');
 
     function setPhotoCssPalette(hue) {
       const root = document.documentElement.style;
       if (hue == null) {
-        ['--bg-grad','--card-border','--surface-soft','--accent','--accent-dark','--accent-soft','--accent-text','--board-bg','--board-border','--cell-hidden','--cell-hidden-hover','--cell-hidden-shadow','--cell-open','--cell-open-border','--cheer-bg'].forEach(k => root.removeProperty(k));
+        ['--bg-grad','--card-border','--surface-soft','--accent','--accent-dark','--accent-glow','--accent-soft','--accent-text','--board-bg','--cell-hidden','--cell-hidden-shadow','--cell-open','--cell-open-border','--cheer-bg'].forEach(k => root.removeProperty(k));
         return;
       }
       const h = Math.round(hue);
       const h2 = (h + 24) % 360;
-      root.setProperty('--bg-grad', `linear-gradient(160deg, hsl(${h}, 85%, 96%) 0%, hsl(${h2}, 80%, 93%) 50%, hsl(${h}, 90%, 98%) 100%)`);
-      root.setProperty('--card-border', `hsl(${h}, 60%, 84%)`);
+      root.setProperty('--bg-grad', `linear-gradient(160deg, hsl(${h}, 85%, 95%) 0%, hsl(${h2}, 80%, 91%) 50%, hsl(${h}, 90%, 97%) 100%)`);
+      root.setProperty('--card-border', `hsl(${h}, 60%, 82%)`);
       root.setProperty('--surface-soft', `hsl(${h}, 75%, 96%)`);
-      root.setProperty('--accent', `hsl(${h}, 72%, 56%)`);
-      root.setProperty('--accent-dark', `hsl(${h}, 72%, 42%)`);
-      root.setProperty('--accent-soft', `hsl(${h}, 82%, 94%)`);
-      root.setProperty('--accent-text', `hsl(${h}, 70%, 34%)`);
-      root.setProperty('--board-bg', `hsl(${h}, 65%, 90%)`);
-      root.setProperty('--board-border', `hsl(${h}, 58%, 78%)`);
-      root.setProperty('--cell-hidden', `linear-gradient(150deg, hsl(${h}, 80%, 85%) 0%, hsl(${h}, 72%, 74%) 100%)`);
-      root.setProperty('--cell-hidden-hover', `linear-gradient(150deg, hsl(${h}, 85%, 89%) 0%, hsl(${h}, 76%, 79%) 100%)`);
-      root.setProperty('--cell-hidden-shadow', `hsl(${h}, 52%, 58%)`);
-      root.setProperty('--cell-open', `hsl(${h}, 60%, 99%)`);
-      root.setProperty('--cell-open-border', `hsl(${h}, 45%, 88%)`);
+      root.setProperty('--accent', `hsl(${h}, 78%, 56%)`);
+      root.setProperty('--accent-dark', `hsl(${h}, 78%, 40%)`);
+      root.setProperty('--accent-glow', `hsla(${h}, 80%, 55%, 0.42)`);
+      root.setProperty('--accent-soft', `hsl(${h}, 82%, 93%)`);
+      root.setProperty('--accent-text', `hsl(${h}, 75%, 32%)`);
+      root.setProperty('--board-bg', `hsl(${h}, 58%, 88%)`);
+      root.setProperty('--cell-hidden', `hsl(${h}, 65%, 83%)`);
+      root.setProperty('--cell-hidden-shadow', `hsl(${h}, 42%, 56%)`);
+      root.setProperty('--cell-open', `hsl(${h}, 60%, 98%)`);
+      root.setProperty('--cell-open-border', `hsl(${h}, 40%, 84%)`);
       root.setProperty('--cheer-bg', `linear-gradient(135deg, hsl(${h}, 80%, 96%), hsl(${h2}, 75%, 96%))`);
-      document.getElementById('meta-theme-color').setAttribute('content', `hsl(${h}, 72%, 56%)`);
+      document.getElementById('meta-theme-color').setAttribute('content', `hsl(${h}, 78%, 56%)`);
     }
 
     function applyPhotoVisuals() {
       const cust = state.save.custom;
       const bgSrc = cust.babyPhoto || cust.dadPhoto || '';
-      const hasPhoto = !!bgSrc;
-      if (hasPhoto && cust.usePhotoBg) {
+      if (bgSrc && cust.usePhotoBg) {
         bgPhotoLayer.style.backgroundImage = `url(${bgSrc})`;
         bgPhotoLayer.style.opacity = '0.26';
       } else {
         bgPhotoLayer.style.opacity = '0';
         bgPhotoLayer.style.backgroundImage = 'none';
       }
-      if (hasPhoto && cust.usePhotoPalette && cust.photoHue != null) {
-        setPhotoCssPalette(cust.photoHue);
+      if (bgSrc && cust.usePhotoPalette && cust.photoHue != null) setPhotoCssPalette(cust.photoHue);
+      else setPhotoCssPalette(null);
+    }
+
+    function updateHomeUI() {
+      const t = THEMES[state.theme];
+      const cust = state.save.custom;
+      const evo = getEvolution(state.save.wins);
+      const dName = (cust.daughterName || '').trim();
+      const iName = (cust.idolName || '').trim();
+      let titleText = t.title;
+      if (state.theme === 'princess' && dName) titleText = `${dName}와 팡팡 지뢰찾기`;
+      if (state.theme === 'idol' && iName) titleText = `${iName} 콘서트 지뢰찾기`;
+      homeTitle.textContent = titleText;
+
+      const mascotSrc = getSlotPhoto('mascotSlot');
+      if (mascotSrc) {
+        heroEmblem.innerHTML = `<img src="${mascotSrc}" alt="캐릭터" /><span class="hero-emblem-badge">${evo.badge}</span>`;
       } else {
-        setPhotoCssPalette(null);
+        heroEmblem.textContent = t.titleIcon;
       }
+
+      homeAlbumCount.textContent = `${state.save.stickers.length} / ${getAllStickers().length} 수집`;
+      homeWinsText.textContent = `🏆 총 ${state.save.wins}회 클리어`;
+      homeEvoText.textContent = evo.label;
     }
 
     function updateMascot() {
@@ -2028,15 +2066,13 @@
       if (mascotSrc) {
         mascotWrapEl.classList.add('has-photo');
         mascotWrapEl.style.setProperty('--evo-ring', evo.ring);
-        mascotWrapEl.innerHTML = `<img class="mascot-img" src="${mascotSrc}" alt="가족 캐릭터" /><span class="mascot-badge">${evo.badge}</span>`;
-        evoBarWrap.classList.remove('hidden');
-        evoFill.style.width = `${evo.pct}%`;
-        evoText.textContent = evo.next ? `Lv.${evo.lv} (다음 진화 ${evo.remain}승)` : `Lv.${evo.lv} MAX!`;
+        mascotWrapEl.innerHTML = `<img class="mascot-img" src="${mascotSrc}" alt="캐릭터" /><span class="mascot-badge">${evo.badge}</span>`;
+        evoBadgeMini.textContent = evo.next ? `Lv.${evo.lv} · 진화 ${evo.remain}승 남음` : `Lv.${evo.lv} MAX!`;
       } else {
         mascotWrapEl.classList.remove('has-photo');
         mascotWrapEl.innerHTML = '';
         mascotWrapEl.textContent = p.mascot;
-        evoBarWrap.classList.add('hidden');
+        evoBadgeMini.textContent = '눌러서 응원 변경 ▸';
       }
     }
 
@@ -2058,43 +2094,6 @@
       cheerMsgEl.textContent = msg;
     }
 
-    function applyTheme(themeKey) {
-      state.theme = themeKey;
-      const t = THEMES[themeKey];
-      document.body.setAttribute('data-theme', themeKey);
-      document.getElementById('meta-theme-color').setAttribute('content', t.themeColor);
-      applyPhotoVisuals();
-      const dName = (state.save.custom.daughterName || '').trim();
-      const iName = (state.save.custom.idolName || '').trim();
-      let displayTitle = t.title;
-      if (themeKey === 'princess' && dName) displayTitle = `${dName}와 핑크 지뢰찾기`;
-      if (themeKey === 'idol' && iName) displayTitle = `${iName} 콘서트 지뢰찾기`;
-      gameTitleEl.innerHTML = `<span>${t.titleIcon}</span><span>${displayTitle}</span>`;
-      document.querySelectorAll('[data-theme-btn]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.themeBtn === themeKey);
-      });
-      state.persona = t.persona;
-      updateHUD();
-      say('start');
-      renderBoard();
-    }
-
-    function updateDiffButtons() {
-      document.querySelectorAll('.diff-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.diff === state.diff);
-      });
-    }
-
-    const winCounterEl = document.getElementById('win-counter');
-    const winTimerEl = document.getElementById('win-timer');
-    const winFaceEl = document.getElementById('win-face');
-
-    function fmtLcd(n) {
-      const clamped = Math.max(-99, Math.min(999, n));
-      if (clamped < 0) return '-' + String(Math.abs(clamped)).padStart(2, '0');
-      return String(clamped).padStart(3, '0');
-    }
-
     function setWinFace(mood) {
       if (mood === 'win') winFaceEl.textContent = '😎';
       else if (mood === 'lose') winFaceEl.textContent = '😵';
@@ -2102,16 +2101,51 @@
       else winFaceEl.textContent = '😊';
     }
 
+    function updateGauges() {
+      const totalSafe = Math.max(1, state.rows * state.cols - state.mines);
+      const pct = Math.min(100, Math.round((state.revealedCount / totalSafe) * 100));
+      progText.textContent = `${pct}%`;
+      progFill.style.width = `${pct}%`;
+
+      const remainSafe = totalSafe - state.revealedCount;
+      if (remainSafe > 0 && remainSafe <= 3 && !state.tensionTriggered && state.diff !== 'tutorial') {
+        state.tensionTriggered = true;
+        say('tension');
+        showCombo(`💓 마지막 ${remainSafe}칸!! 두근두근!`, false);
+      }
+
+      feverText.textContent = `${Math.min(100, Math.round(state.fever))}%`;
+      feverFill.style.width = `${Math.min(100, Math.round(state.fever))}%`;
+      playScreen.classList.toggle('fever-active', state.feverActive);
+    }
+
+    function addFever(amount) {
+      state.fever += amount;
+      if (state.fever >= 100) {
+        state.fever = 0;
+        state.feverActive = true;
+        state.hintsLeft++;
+        sfxFever();
+        flashScreen();
+        haptic([25, 25, 45]);
+        say('fever');
+        showCombo('🔥 FEVER MAX!! 보너스 힌트 +1! ✨', true);
+        launchConfetti(18);
+        setTimeout(() => {
+          state.feverActive = false;
+          updateGauges();
+        }, 3200);
+      }
+      updateGauges();
+    }
+
     function updateHUD() {
-      hudMineLabel.textContent = `남은 ${getActiveMineEmoji()}`;
       modeFlagIcon.textContent = getActiveFlagEmoji();
-      hudMines.textContent = Math.max(0, state.flagsLeft);
-      hudTime.textContent = fmtTime(state.elapsed);
       hudHints.textContent = state.hintsLeft;
-      albumCountEl.textContent = `${state.save.stickers.length}/${getAllStickers().length}`;
-      if (winCounterEl) winCounterEl.textContent = fmtLcd(state.flagsLeft);
-      if (winTimerEl) winTimerEl.textContent = fmtLcd(state.elapsed);
+      winCounterEl.textContent = fmtLcd(state.flagsLeft);
+      winTimerEl.textContent = fmtLcd(state.elapsed);
       setWinFace(state.won ? 'win' : (state.gameOver ? 'lose' : 'normal'));
+      updateGauges();
     }
 
     function updateTutorialBanner() {
@@ -2121,26 +2155,47 @@
       }
       tutBanner.classList.remove('hidden');
       const flag = getActiveFlagEmoji();
-      if (state.tutStage === 0) {
-        tutBannerText.textContent = '1️⃣ 반짝이는 칸을 눌러 시원하게 팡 열어보세요!';
-      } else if (state.tutStage === 1) {
-        tutBannerText.textContent = `2️⃣ 맨 오른쪽 위 코너에 ${flag} 표시해보세요! (자동 표시 모드)`;
-      } else {
-        tutBannerText.textContent = `3️⃣ 나머지 안전 칸을 열거나 ${flag} 표시를 마무리해보세요!`;
+      if (state.tutStage === 0) tutBannerText.textContent = '1️⃣ 반짝이는 칸을 눌러 시원하게 팡 열어보세요!';
+      else if (state.tutStage === 1) tutBannerText.textContent = `2️⃣ 오른쪽 위 코너에 ${flag} 표시해보세요!`;
+      else tutBannerText.textContent = `3️⃣ 나머지 안전 칸을 다 열면 연습 성공!!`;
+    }
+
+    function applyTheme(themeKey) {
+      state.theme = themeKey;
+      const t = THEMES[themeKey];
+      document.body.setAttribute('data-theme', themeKey);
+      document.getElementById('meta-theme-color').setAttribute('content', t.themeColor);
+      applyPhotoVisuals();
+      document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.themeBtn === themeKey);
+      });
+      state.persona = t.persona;
+      updateHomeUI();
+      updateHUD();
+      say('start');
+      renderBoard();
+    }
+
+    function showScreen(name) {
+      state.screen = name;
+      homeScreen.classList.toggle('hidden', name !== 'home');
+      playScreen.classList.toggle('hidden', name !== 'play');
+      if (name === 'home') {
+        stopTimer();
+        resultOverlay.classList.add('hidden');
+        updateHomeUI();
       }
     }
 
     function stopTimer() {
       if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
     }
-
     function startTimer() {
       if (state.timerId) return;
       state.timerId = setInterval(() => {
         if (!state.gameOver && !state.won) {
           state.elapsed++;
-          hudTime.textContent = fmtTime(state.elapsed);
-          if (winTimerEl) winTimerEl.textContent = fmtLcd(state.elapsed);
+          winTimerEl.textContent = fmtLcd(state.elapsed);
         }
       }, 1000);
     }
@@ -2157,21 +2212,22 @@
       state.won = false;
       state.flagsLeft = cfg.mines;
       state.revealedCount = 0;
-      state.shieldLeft = 2;
       state.hintsLeft = 3;
       state.elapsed = 0;
       state.clicks = 0;
       state.maxCombo = 0;
       state.hintsUsed = 0;
+      state.fever = 0;
+      state.feverActive = false;
+      state.tensionTriggered = false;
       state.lastGacha = '';
       state.tutStage = 0;
       state.grid = Array.from({ length: state.rows }, () =>
         Array.from({ length: state.cols }, () => ({
-          mine: false, revealed: false, flagged: false, shielded: false, hit: false, hintGlow: false, adj: 0, waveDelay: -1,
+          mine: false, revealed: false, flagged: false, hit: false, hintGlow: false, adj: 0, waveDelay: -1,
         }))
       );
 
-      // Fixed joyful playable tutorial board (5x5, 2 obvious corner mines!)
       if (diffKey === 'tutorial') {
         state.firstClick = false;
         state.grid[0][4].mine = true;
@@ -2182,13 +2238,11 @@
             state.grid[r][c].adj = neighbors(r, c).filter(([nr, nc]) => state.grid[nr][nc].mine).length;
           }
         }
-        state.mode = 'dig';
-        document.getElementById('mode-dig').classList.add('active');
-        document.getElementById('mode-flag').classList.remove('active');
+        setMode('dig');
       }
 
       resultOverlay.classList.add('hidden');
-      updateDiffButtons();
+      document.querySelectorAll('.mini-diff-btn').forEach(b => b.classList.toggle('active', b.dataset.diff === diffKey));
       updateHUD();
       updateTutorialBanner();
       say('start');
@@ -2251,19 +2305,15 @@
 
       if (cell.mine) {
         cell.hit = true;
-        haptic(80);
+        haptic(90);
         triggerLose();
         return;
       }
 
-      // Clear previous waveDelay
       for (let rr = 0; rr < state.rows; rr++) {
-        for (let cc = 0; cc < state.cols; cc++) {
-          state.grid[rr][cc].waveDelay = -1;
-        }
+        for (let cc = 0; cc < state.cols; cc++) state.grid[rr][cc].waveDelay = -1;
       }
 
-      // BFS flood reveal with juicy domino wave delay
       const queue = [[r, c, 0]];
       let opened = 0;
       while (queue.length) {
@@ -2272,15 +2322,13 @@
         if (cur.revealed || cur.flagged || cur.mine) continue;
         cur.revealed = true;
         cur.hintGlow = false;
-        cur.waveDelay = Math.min(260, dist * 26);
+        cur.waveDelay = Math.min(240, dist * 24);
         state.revealedCount++;
         opened++;
         if (cur.adj === 0) {
           for (const [nr, nc] of neighbors(cr, cc)) {
             const nxt = state.grid[nr][nc];
-            if (!nxt.revealed && !nxt.flagged && !nxt.mine) {
-              queue.push([nr, nc, dist + 1]);
-            }
+            if (!nxt.revealed && !nxt.flagged && !nxt.mine) queue.push([nr, nc, dist + 1]);
           }
         }
       }
@@ -2290,23 +2338,25 @@
         if (opened > state.maxCombo) state.maxCombo = opened;
       }
 
-      if (opened >= 4) {
+      if (opened >= 5) {
         sfxCascade(opened);
-        haptic(22);
+        haptic(25);
         say('cascade');
-        showCombo(opened);
-        if (sourceEl) spawnBurstAt(sourceEl, Math.min(12, 6 + Math.floor(opened / 2)));
+        const msg = opened >= 16 ? `💥 미쳤다!! ${opened}칸 대폭발!!` : opened >= 9 ? `🔥 시원하게 ${opened}칸 연쇄!!` : `✨ 팡팡! ${opened}칸 오픈!`;
+        showCombo(msg, true);
+        if (opened >= 12) flashScreen();
+        if (sourceEl) spawnBurstAt(sourceEl, Math.min(14, 6 + Math.floor(opened / 2)));
+        addFever(Math.min(45, opened * 3.5));
       } else if (opened > 0) {
         sfxOpen();
         haptic(10);
         if (sourceEl) spawnBurstAt(sourceEl, 4);
+        addFever(8);
       }
 
       if (state.diff === 'tutorial' && state.tutStage === 0 && opened >= 2) {
         state.tutStage = 1;
-        state.mode = 'flag';
-        document.getElementById('mode-flag').classList.add('active');
-        document.getElementById('mode-dig').classList.remove('active');
+        setMode('flag');
       }
 
       updateHUD();
@@ -2328,9 +2378,7 @@
         if (sourceEl) spawnBurstAt(sourceEl, 5);
         if (state.diff === 'tutorial' && state.tutStage === 1 && r === 0 && c === 4) {
           state.tutStage = 2;
-          state.mode = 'dig';
-          document.getElementById('mode-dig').classList.add('active');
-          document.getElementById('mode-flag').classList.remove('active');
+          setMode('dig');
         }
       }
       updateHUD();
@@ -2341,10 +2389,8 @@
     function useHint() {
       if (state.gameOver || state.won || state.hintsLeft <= 0) return;
       if (state.firstClick) {
-        state.hintsLeft--;
-        state.hintsUsed++;
-        sfxHint();
-        say('hint');
+        state.hintsLeft--; state.hintsUsed++;
+        sfxHint(); say('hint');
         revealCell(Math.floor(state.rows / 2), Math.floor(state.cols / 2));
         updateHUD();
         return;
@@ -2358,26 +2404,13 @@
       }
       if (!candidates.length) return;
       const [hr, hc] = pick(candidates);
-      state.hintsLeft--;
-      state.hintsUsed++;
-      sfxHint();
-      say('hint');
+      state.hintsLeft--; state.hintsUsed++;
+      sfxHint(); say('hint');
       revealCell(hr, hc);
       if (state.grid[hr][hc].revealed) state.grid[hr][hc].hintGlow = true;
       updateHUD();
       renderBoard();
     }
-
-    const resultRankEl = document.getElementById('result-rank');
-    const resultStatsEl = document.getElementById('result-stats');
-    const statTimeEl = document.getElementById('stat-time');
-    const statComboEl = document.getElementById('stat-combo');
-    const statClicksEl = document.getElementById('stat-clicks');
-    const statHintsEl = document.getElementById('stat-hints');
-    const gachaBoxEl = document.getElementById('gacha-box');
-    const gachaReelEl = document.getElementById('gacha-reel');
-    const gachaSpinBtn = document.getElementById('gacha-spin-btn');
-    const resultShareBtn = document.getElementById('result-share-btn');
 
     function calcRank(diffKey, sec, hints) {
       const fast = diffKey === 'hard' ? 120 : diffKey === 'normal' ? 75 : 45;
@@ -2403,9 +2436,7 @@
         `😘 ${dName} 뽀뽀 찬스 ×10회`,
         '🍗 오늘 저녁 메뉴 선택권!'
       ];
-      (state.save.custom.extraStickers || []).forEach(s => {
-        base.push(`${s.emoji} ${s.name}`);
-      });
+      (state.save.custom.extraStickers || []).forEach(s => base.push(`${s.emoji} ${s.name}`));
       return base;
     }
 
@@ -2417,25 +2448,24 @@
       gachaSpinBtn.textContent = '두구두구... 돌아가는 중!';
       gachaReelEl.classList.add('spinning');
       let ticks = 0;
-      const totalTicks = 18;
       gachaTimer = setInterval(() => {
         ticks++;
-        const item = pick(pool);
-        gachaReelEl.textContent = item;
-        playTone(480 + (ticks % 6) * 65, 0.045, 'triangle', 0.055);
-        if (ticks >= totalTicks) {
+        gachaReelEl.textContent = pick(pool);
+        playTone(480 + (ticks % 6) * 70, 0.045, 'triangle', 0.06);
+        if (ticks >= 18) {
           clearInterval(gachaTimer);
           gachaTimer = null;
           gachaReelEl.classList.remove('spinning');
           const finalReward = pick(pool);
           state.lastGacha = finalReward;
           gachaReelEl.textContent = `🎉 당첨: ${finalReward}`;
-          gachaSpinBtn.textContent = '✅ 뽑기 완료! (캡처해서 청구!)';
+          gachaSpinBtn.textContent = '✅ 뽑기 완료! (카톡 자랑 ㄱㄱ!)';
           sfxWin();
-          haptic([30, 30, 50]);
-          launchConfetti();
+          flashScreen();
+          haptic([30, 30, 60]);
+          launchConfetti(48);
         }
-      }, 75);
+      }, 72);
     });
 
     resultShareBtn.addEventListener('click', async () => {
@@ -2444,11 +2474,11 @@
       const text = `💖 팡팡 지뢰찾기 [${diffName}] 클리어!\n🏆 등급: ${state.lastRank} · ⏱️ ${fmtTime(state.elapsed)}\n🔥 최대연쇄: ${state.maxCombo}칸 · 🖱️ 클릭: ${state.clicks}회 · 🔍 힌트: ${state.hintsUsed === 0 ? '노힌트!' : state.hintsUsed + '회'}${rewardLine}\n여보 나 이겼어!! 보상 약속 지켜~~ 😆`;
       try {
         await navigator.clipboard.writeText(text);
-        resultShareBtn.textContent = '✅ 복사됨! 카톡에 붙여넣기';
+        resultShareBtn.textContent = '✅ 복사 완료!';
       } catch (e) {
         prompt('아래 결과를 복사해서 카톡에 보내보세요!', text);
       }
-      setTimeout(() => { resultShareBtn.textContent = '📋 결과 공유'; }, 2200);
+      setTimeout(() => { resultShareBtn.textContent = '📋 카톡 자랑'; }, 2200);
     });
 
     function checkWin() {
@@ -2463,9 +2493,10 @@
         }
         state.flagsLeft = 0;
         sfxWin();
-        haptic([30, 40, 60]);
+        flashScreen();
+        haptic([35, 40, 70]);
         say('win');
-        launchConfetti();
+        launchConfetti(50);
 
         const prevEvo = getEvolution(state.save.wins);
         state.save.wins++;
@@ -2515,15 +2546,15 @@
         resultStatsEl.classList.remove('hidden');
 
         gachaReelEl.classList.remove('spinning');
-        gachaReelEl.textContent = '❓ 버튼을 눌러 뽑아보세요!';
+        gachaReelEl.textContent = '❓ 눌러서 오늘의 보상 뽑기!';
         gachaSpinBtn.disabled = false;
-        gachaSpinBtn.textContent = '🎲 보상 뽑기!';
+        gachaSpinBtn.textContent = '🎲 두구두구 보상 뽑기!';
         gachaBoxEl.classList.remove('hidden');
 
         resultReward.textContent = rewardText;
         resultReward.classList.remove('hidden');
         resultShareBtn.classList.remove('hidden');
-        resultOverlay.classList.remove('hidden');
+        setTimeout(() => resultOverlay.classList.remove('hidden'), 320);
       }
     }
 
@@ -2540,10 +2571,11 @@
       setWinFace('lose');
       updateTutorialBanner();
       renderBoard();
+
       const mineLabel = getMineLabel();
       const minePhoto = getSlotPhoto('mineSlot');
       if (minePhoto) {
-        resultEmoji.innerHTML = `<img src="${minePhoto}" alt="${mineLabel}" style="width:66px;height:66px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);box-shadow:0 6px 14px rgba(0,0,0,0.16);" />`;
+        resultEmoji.innerHTML = `<img src="${minePhoto}" alt="${mineLabel}" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);box-shadow:0 6px 14px rgba(0,0,0,0.18);" />`;
       } else {
         resultEmoji.textContent = getActiveMineEmoji();
       }
@@ -2552,9 +2584,9 @@
       gachaBoxEl.classList.add('hidden');
       resultShareBtn.classList.add('hidden');
       resultTitle.textContent = `앗! ${mineLabel} 발견! 😆`;
-      resultDesc.textContent = '괜찮아요! 가운데 😊 버튼 눌러서 바로 다시 도전해요!';
+      resultDesc.textContent = '괜찮아요! 바로 다시 눌러서 시원하게 복수해요 💪';
       resultReward.classList.add('hidden');
-      resultOverlay.classList.remove('hidden');
+      setTimeout(() => resultOverlay.classList.remove('hidden'), 380);
     }
 
     function renderBoard() {
@@ -2593,7 +2625,7 @@
                 btn.classList.add('wrong-flag');
                 btn.textContent = '❌';
               } else if (flagPhoto) {
-                btn.innerHTML = `<img class="cell-avatar" src="${flagPhoto}" alt="깃발 캐릭터" />`;
+                btn.innerHTML = `<img class="cell-avatar" src="${flagPhoto}" alt="하트 캐릭터" />`;
               } else {
                 btn.textContent = getActiveFlagEmoji();
               }
@@ -2606,15 +2638,9 @@
             if (state.tutStage === 1 && r === 0 && c === 4 && !cell.flagged) btn.classList.add('tut-target');
           }
 
-          btn.addEventListener('pointerdown', () => {
-            if (!state.won && !state.gameOver && !cell.flagged) setWinFace('oh');
-          });
-          btn.addEventListener('pointerup', () => {
-            if (!state.won && !state.gameOver) setWinFace('normal');
-          });
-          btn.addEventListener('pointerleave', () => {
-            if (!state.won && !state.gameOver) setWinFace('normal');
-          });
+          btn.addEventListener('pointerdown', () => { if (!state.won && !state.gameOver && !cell.flagged) setWinFace('oh'); });
+          btn.addEventListener('pointerup', () => { if (!state.won && !state.gameOver) setWinFace('normal'); });
+          btn.addEventListener('pointerleave', () => { if (!state.won && !state.gameOver) setWinFace('normal'); });
 
           btn.addEventListener('click', (e) => {
             e.preventDefault();
@@ -2622,7 +2648,6 @@
             else if (state.mode === 'flag') toggleFlag(r, c, btn);
             else revealCell(r, c, false, btn);
           });
-
           btn.addEventListener('contextmenu', (e) => {
             e.preventDefault();
             toggleFlag(r, c, btn);
@@ -2632,6 +2657,17 @@
         }
       }
     }
+
+    // Mode Toggle
+    const modeDig = document.getElementById('mode-dig');
+    const modeFlag = document.getElementById('mode-flag');
+    function setMode(m) {
+      state.mode = m;
+      modeDig.classList.toggle('active', m === 'dig');
+      modeFlag.classList.toggle('active', m === 'flag');
+    }
+    modeDig.addEventListener('click', () => { setMode('dig'); sfxOpen(); });
+    modeFlag.addEventListener('click', () => { setMode('flag'); sfxOpen(); });
 
     // Heart Timer
     const heartTextEl = document.getElementById('heart-timer-text');
@@ -2643,9 +2679,7 @@
     document.getElementById('heart-timer-reset').addEventListener('click', (e) => {
       e.stopPropagation();
       if (state.heartTimerId) { clearInterval(state.heartTimerId); state.heartTimerId = null; }
-      state.heartRunning = false;
-      state.heartSeconds = 15 * 60;
-      updateHeartUI();
+      state.heartRunning = false; state.heartSeconds = 15 * 60; updateHeartUI();
     });
     document.getElementById('heart-timer-btn').addEventListener('click', () => {
       if (state.heartRunning) {
@@ -2657,125 +2691,11 @@
           if (state.heartSeconds > 0) { state.heartSeconds--; updateHeartUI(); }
           else {
             clearInterval(state.heartTimerId); state.heartTimerId = null; state.heartRunning = false;
-            sfxWin(); cheerMsgEl.textContent = '💖 하트가 다 찼을 시간이에요! 본게임 갈까요?'; updateHeartUI();
+            sfxWin(); cheerMsgEl.textContent = '💖 하트가 다 찼을 시간이에요!'; updateHeartUI();
           }
         }, 1000);
       }
       updateHeartUI();
-    });
-
-    // Interactive Tutorial Modal
-    const tutModal = document.getElementById('tut-modal');
-    const tutContent = document.getElementById('tut-content');
-    const tutDots = document.getElementById('tut-dots');
-    const tutStepLabel = document.getElementById('tut-step-label');
-    const tutPrev = document.getElementById('tut-prev');
-    const tutNext = document.getElementById('tut-next');
-    const tutDontShow = document.getElementById('tut-dont-show');
-
-    const TUT_TOTAL = 4;
-    function renderTutStep() {
-      const s = state.tutStep;
-      const mine = getActiveMineEmoji();
-      const flag = getActiveFlagEmoji();
-      tutStepLabel.textContent = `${s + 1} / ${TUT_TOTAL} 단계`;
-      tutPrev.disabled = s === 0;
-      tutPrev.style.opacity = s === 0 ? '0.45' : '1';
-      tutNext.textContent = s === TUT_TOTAL - 1 ? '게임 시작하기!! ✨' : '다음 →';
-
-      tutDots.innerHTML = '';
-      for (let i = 0; i < TUT_TOTAL; i++) {
-        const d = document.createElement('div');
-        d.className = `tut-dot ${i === s ? 'active' : ''}`;
-        tutDots.appendChild(d);
-      }
-
-      if (s === 0) {
-        tutContent.innerHTML = `
-          <div style="font-size:15px;font-weight:900;">1️⃣ 숫자의 비밀만 알면 끝!</div>
-          <div class="tut-mini-grid">
-            <div class="tut-cell"></div><div class="tut-cell">1</div><div class="tut-cell">${mine}</div>
-            <div class="tut-cell"></div><div class="tut-cell" style="color:var(--accent);">1</div><div class="tut-cell">1</div>
-            <div class="tut-cell"></div><div class="tut-cell"></div><div class="tut-cell"></div>
-          </div>
-          <p style="margin:0;font-size:13px;line-height:1.5;font-weight:700;">
-            열린 숫자는 <strong>주변 8칸</strong>에 숨은<br/>${mine} 친구가 <strong>몇 마리</strong>인지 알려줘요!
-          </p>`;
-      } else if (s === 1) {
-        tutContent.innerHTML = `
-          <div style="font-size:15px;font-weight:900;">2️⃣ 확실한 곳엔 ${flag} 콕!</div>
-          <div class="tut-mini-grid">
-            <div class="tut-cell">1</div><div class="tut-cell hidden">${flag}</div><div class="tut-cell">1</div>
-            <div class="tut-cell">1</div><div class="tut-cell">1</div><div class="tut-cell">1</div>
-            <div class="tut-cell"></div><div class="tut-cell"></div><div class="tut-cell"></div>
-          </div>
-          <p style="margin:0;font-size:13px;line-height:1.5;font-weight:700;">
-            아래 <strong>[표시 모드 ${flag}]</strong>를 누르고 터치하면<br/>실수로 누르지 않게 막아줘요! (PC는 우클릭)
-          </p>`;
-      } else if (s === 2) {
-        tutContent.innerHTML = `
-          <div style="font-size:15px;font-weight:900;">3️⃣ 직접 눌러서 시원하게 팡! 💥</div>
-          <div id="tut-play-grid" class="tut-mini-grid">
-            <div class="tut-cell hidden" data-t="flag">${flag}</div>
-            <div class="tut-cell glow" data-t="chord" style="color:#2b82d9;">1</div>
-            <div class="tut-cell hidden" data-t="safe"></div>
-            <div class="tut-cell" data-t="open">1</div>
-            <div class="tut-cell" data-t="open">1</div>
-            <div class="tut-cell hidden" data-t="safe"></div>
-            <div class="tut-cell" data-t="open"></div>
-            <div class="tut-cell" data-t="open"></div>
-            <div class="tut-cell hidden" data-t="safe"></div>
-          </div>
-          <p id="tut-play-tip" style="margin:0;font-size:13px;line-height:1.5;font-weight:700;">
-            반짝이는 숫자 <strong>1</strong>을 눌러보세요!<br/>주변 안전한 칸이 한 번에 <strong>팡!</strong> 열려요
-          </p>`;
-        const chordBtn = tutContent.querySelector('[data-t="chord"]');
-        chordBtn.addEventListener('click', () => {
-          sfxCascade(5);
-          haptic(20);
-          spawnBurstAt(chordBtn, 8);
-          chordBtn.classList.remove('glow');
-          tutContent.querySelectorAll('[data-t="safe"]').forEach((c, i) => {
-            c.classList.remove('hidden');
-            c.classList.add('wave-pop');
-            c.style.animationDelay = `${i * 40}ms`;
-            c.textContent = i === 0 ? '1' : '';
-            if (i === 0) c.style.color = '#2b82d9';
-          });
-          document.getElementById('tut-play-tip').innerHTML = '<strong>와아!! 완전 시원하죠?! 🎉</strong><br/>이렇게 숫자 칸을 누르면 쭉쭉 깨져요!';
-        });
-      } else {
-        tutContent.innerHTML = `
-          <div style="font-size:15px;font-weight:900;">4️⃣ 깔끔한 승부 규칙!</div>
-          <div style="font-size:28px;margin:8px 0;">💥 &nbsp; 🔍×3 &nbsp; 📸</div>
-          <p style="margin:0;font-size:13px;line-height:1.6;font-weight:700;">
-            • <strong>${mine} 누르면 즉시 실패!</strong> 긴장감 있게 팡팡!<br/>
-            • <strong>돋보기 힌트 3개</strong>: 막힐 때 안전한 칸 오픈!<br/>
-            • <strong>📸 꾸미기</strong>: 아기·남편 사진 캐릭터 & 쿠폰 추가!
-          </p>`;
-      }
-    }
-
-    function openTutorial() {
-      state.tutStep = 0;
-      tutDontShow.checked = !!state.save.hideTut;
-      renderTutStep();
-      tutModal.classList.remove('hidden');
-    }
-
-    function closeTutorial() {
-      state.save.hideTut = tutDontShow.checked;
-      persistSave();
-      tutModal.classList.add('hidden');
-    }
-
-    document.getElementById('tut-btn').addEventListener('click', openTutorial);
-    document.getElementById('tut-close').addEventListener('click', closeTutorial);
-    tutModal.addEventListener('click', (e) => { if (e.target === tutModal) closeTutorial(); });
-    tutPrev.addEventListener('click', () => { if (state.tutStep > 0) { state.tutStep--; renderTutStep(); } });
-    tutNext.addEventListener('click', () => {
-      if (state.tutStep < TUT_TOTAL - 1) { state.tutStep++; renderTutStep(); }
-      else closeTutorial();
     });
 
     // Sticker Album Modal
@@ -2796,12 +2716,13 @@
       document.getElementById('best-times').textContent = bestParts.length ? `최고: ${bestParts.join(' · ')}` : '최고 기록: 아직 없음';
       albumModal.classList.remove('hidden');
     }
-    document.getElementById('album-btn').addEventListener('click', openAlbum);
+    document.getElementById('home-album-btn').addEventListener('click', openAlbum);
+    document.getElementById('play-album-btn').addEventListener('click', openAlbum);
     document.getElementById('album-close').addEventListener('click', () => albumModal.classList.add('hidden'));
     document.getElementById('album-ok').addEventListener('click', () => albumModal.classList.add('hidden'));
     albumModal.addEventListener('click', (e) => { if (e.target === albumModal) albumModal.classList.add('hidden'); });
 
-    // Customize Modal
+    // Customize Modal (Baby & Dad Characterizer)
     const customModal = document.getElementById('custom-modal');
     const custDaughter = document.getElementById('cust-daughter');
     const custIdol = document.getElementById('cust-idol');
@@ -2809,50 +2730,6 @@
     const flagPicker = document.getElementById('flag-picker');
     const custCouponInput = document.getElementById('cust-coupon-name');
     const customCouponList = document.getElementById('custom-coupon-list');
-    let draftCustom = null;
-
-    function renderPicker(el, opts, selected, onPick) {
-      el.innerHTML = '';
-      const def = document.createElement('button');
-      def.type = 'button';
-      def.className = `em-chip text-chip ${!selected ? 'active' : ''}`;
-      def.textContent = '테마별';
-      def.addEventListener('click', () => onPick(''));
-      el.appendChild(def);
-      opts.forEach(em => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = `em-chip ${selected === em ? 'active' : ''}`;
-        b.textContent = em;
-        b.addEventListener('click', () => onPick(em));
-        el.appendChild(b);
-      });
-    }
-
-    function drawCustomPickers() {
-      renderPicker(minePicker, MINE_OPTIONS, draftCustom.mineEmoji, (v) => { draftCustom.mineEmoji = v; drawCustomPickers(); });
-      renderPicker(flagPicker, FLAG_OPTIONS, draftCustom.flagEmoji, (v) => { draftCustom.flagEmoji = v; drawCustomPickers(); });
-    }
-
-    function renderDraftCoupons() {
-      customCouponList.innerHTML = '';
-      (draftCustom.extraStickers || []).forEach((s, idx) => {
-        const chip = document.createElement('span');
-        chip.className = 'coupon-chip';
-        chip.innerHTML = `${s.emoji} ${s.name} <strong>×</strong>`;
-        chip.addEventListener('click', () => { draftCustom.extraStickers.splice(idx, 1); renderDraftCoupons(); });
-        customCouponList.appendChild(chip);
-      });
-    }
-
-    function addDraftCoupon(emoji, name) {
-      const clean = (name || '').trim();
-      if (!clean) return;
-      if ((draftCustom.extraStickers || []).some(s => s.name === clean)) return;
-      draftCustom.extraStickers.push({ id: 'c_' + Date.now() + '_' + Math.floor(Math.random() * 999), emoji: emoji || '🎫', name: clean });
-      renderDraftCoupons();
-    }
-
     const custPhotoFile = document.getElementById('cust-photo-file');
     const custPhotoClear = document.getElementById('cust-photo-clear');
     const custDadFile = document.getElementById('cust-dad-file');
@@ -2864,11 +2741,11 @@
     const photoEvoBanner = document.getElementById('photo-evo-banner');
     const custPhotoPalette = document.getElementById('cust-photo-palette');
     const custPhotoBg = document.getElementById('cust-photo-bg');
+    let draftCustom = null;
 
     function rgbToHue(r, g, b) {
       r /= 255; g /= 255; b /= 255;
-      const max = Math.max(r, g, b), min = Math.min(r, g, b);
-      const d = max - min;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
       if (d < 0.05) return 340;
       let h = 0;
       if (max === r) h = ((g - b) / d + (g < b ? 6 : 0));
@@ -2885,19 +2762,14 @@
           img.onload = () => {
             const size = 220;
             const canvas = document.createElement('canvas');
-            canvas.width = size;
-            canvas.height = size;
+            canvas.width = size; canvas.height = size;
             const ctx = canvas.getContext('2d');
             const minSide = Math.min(img.width, img.height);
-            const sx = (img.width - minSide) / 2;
-            const sy = (img.height - minSide) / 2;
-            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-
+            ctx.drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, size, size);
             const data = ctx.getImageData(0, 0, size, size).data;
             let rs = 0, gs = 0, bs = 0, cnt = 0;
             for (let i = 0; i < data.length; i += 20) {
-              const r = data[i], g = data[i + 1], b = data[i + 2];
-              const lum = (r + g + b) / 3;
+              const r = data[i], g = data[i + 1], b = data[i + 2], lum = (r + g + b) / 3;
               if (lum > 35 && lum < 235) { rs += r; gs += g; bs += b; cnt++; }
             }
             const hue = cnt > 0 ? rgbToHue(rs / cnt, gs / cnt, bs / cnt) : 340;
@@ -2916,11 +2788,8 @@
         img.onload = () => {
           const size = 220;
           const canvas = document.createElement('canvas');
-          canvas.width = size;
-          canvas.height = size;
+          canvas.width = size; canvas.height = size;
           const ctx = canvas.getContext('2d');
-
-          // Soft circular sticker crop + vibrant cartoon-like brightness/saturation
           ctx.save();
           ctx.beginPath();
           ctx.arc(size / 2, size / 2, size / 2 - 8, 0, Math.PI * 2);
@@ -2929,44 +2798,45 @@
           ctx.filter = 'brightness(1.06) contrast(1.06) saturate(1.22)';
           ctx.drawImage(img, 0, 0, size, size);
           ctx.filter = 'none';
-          // Warm pastel sheen
-          const grad = ctx.createRadialGradient(size * 0.3, size * 0.25, 10, size / 2, size / 2, size / 2);
-          grad.addColorStop(0, 'rgba(255, 240, 248, 0.16)');
-          grad.addColorStop(1, 'rgba(255, 210, 232, 0.08)');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, size, size);
           ctx.restore();
-
-          // Cute sticker border
           ctx.lineWidth = 8;
           ctx.strokeStyle = '#ffffff';
           ctx.beginPath();
           ctx.arc(size / 2, size / 2, size / 2 - 8, 0, Math.PI * 2);
           ctx.stroke();
-
-          // Character decoration overlay
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          if (deco === 'crown') {
-            ctx.font = '68px sans-serif';
-            ctx.fillText('👑', size / 2, 34);
-          } else if (deco === 'ribbon') {
-            ctx.font = '62px sans-serif';
-            ctx.fillText('💖', size * 0.72, 38);
-          } else if (deco === 'bunny') {
-            ctx.font = '74px sans-serif';
-            ctx.fillText('🐰', size / 2, 34);
-          } else if (deco === 'sunglasses') {
-            ctx.font = '64px sans-serif';
-            ctx.fillText('😎', size * 0.76, size * 0.76);
-          }
-
+          if (deco === 'crown') { ctx.font = '68px sans-serif'; ctx.fillText('👑', size / 2, 34); }
+          else if (deco === 'ribbon') { ctx.font = '62px sans-serif'; ctx.fillText('💖', size * 0.72, 38); }
+          else if (deco === 'bunny') { ctx.font = '74px sans-serif'; ctx.fillText('🐰', size / 2, 34); }
+          else if (deco === 'sunglasses') { ctx.font = '64px sans-serif'; ctx.fillText('😎', size * 0.76, size * 0.76); }
           resolve(canvas.toDataURL('image/png'));
         };
         img.src = rawUrl;
       });
     }
 
+    function renderPicker(el, opts, selected, onPick) {
+      el.innerHTML = '';
+      const def = document.createElement('button');
+      def.type = 'button';
+      def.className = `em-chip text-chip ${!selected ? 'active' : ''}`;
+      def.textContent = '테마별';
+      def.addEventListener('click', () => onPick(''));
+      el.appendChild(def);
+      opts.forEach(em => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `em-chip ${selected === em ? 'active' : ''}`;
+        b.textContent = em;
+        b.addEventListener('click', () => onPick(em));
+        el.appendChild(b);
+      });
+    }
+    function drawCustomPickers() {
+      renderPicker(minePicker, MINE_OPTIONS, draftCustom.mineEmoji, (v) => { draftCustom.mineEmoji = v; drawCustomPickers(); });
+      renderPicker(flagPicker, FLAG_OPTIONS, draftCustom.flagEmoji, (v) => { draftCustom.flagEmoji = v; drawCustomPickers(); });
+    }
     function renderDecoRow(container, activeDeco, onPick) {
       container.innerHTML = '';
       DECO_OPTIONS.forEach(opt => {
@@ -2980,30 +2850,36 @@
         container.appendChild(b);
       });
     }
-
     function renderSlotButtons() {
       document.querySelectorAll('[data-slot-group]').forEach(group => {
         const key = group.dataset.slotGroup;
         const val = draftCustom[key] || 'default';
-        group.querySelectorAll('[data-slot-val]').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.slotVal === val);
-        });
+        group.querySelectorAll('[data-slot-val]').forEach(btn => btn.classList.toggle('active', btn.dataset.slotVal === val));
       });
     }
-
+    function renderDraftCoupons() {
+      customCouponList.innerHTML = '';
+      (draftCustom.extraStickers || []).forEach((s, idx) => {
+        const chip = document.createElement('span');
+        chip.className = 'coupon-chip';
+        chip.innerHTML = `${s.emoji} ${s.name} <strong>×</strong>`;
+        chip.addEventListener('click', () => { draftCustom.extraStickers.splice(idx, 1); renderDraftCoupons(); });
+        customCouponList.appendChild(chip);
+      });
+    }
+    function addDraftCoupon(emoji, name) {
+      const clean = (name || '').trim();
+      if (!clean || (draftCustom.extraStickers || []).some(s => s.name === clean)) return;
+      draftCustom.extraStickers.push({ id: 'c_' + Date.now() + '_' + Math.floor(Math.random() * 999), emoji: emoji || '🎫', name: clean });
+      renderDraftCoupons();
+    }
     function renderDraftPhotoPreview() {
       const hasBaby = !!draftCustom.babyPhoto;
       const hasDad = !!draftCustom.dadPhoto;
       custPhotoClear.classList.toggle('hidden', !hasBaby);
       custDadClear.classList.toggle('hidden', !hasDad);
-
-      babyPrevWrap.innerHTML = hasBaby
-        ? `<img src="${draftCustom.babyPhoto}" alt="아기 캐릭터" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
-        : '👶';
-      dadPrevWrap.innerHTML = hasDad
-        ? `<img src="${draftCustom.dadPhoto}" alt="남편 캐릭터" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
-        : '👨';
-
+      babyPrevWrap.innerHTML = hasBaby ? `<img src="${draftCustom.babyPhoto}" alt="아기" style="width:100%;height:100%;object-fit:cover;" />` : '👶';
+      dadPrevWrap.innerHTML = hasDad ? `<img src="${draftCustom.dadPhoto}" alt="남편" style="width:100%;height:100%;object-fit:cover;" />` : '👨';
       renderDecoRow(babyDecoRow, draftCustom.babyDeco || 'ribbon', async (id) => {
         draftCustom.babyDeco = id;
         if (draftCustom.babyRaw) draftCustom.babyPhoto = await stylizeCharacter(draftCustom.babyRaw, id);
@@ -3014,67 +2890,19 @@
         if (draftCustom.dadRaw) draftCustom.dadPhoto = await stylizeCharacter(draftCustom.dadRaw, id);
         renderDraftPhotoPreview();
       });
-
       const evo = getEvolution(state.save.wins);
       if (hasBaby || hasDad) {
         photoEvoBanner.classList.remove('hidden');
-        photoEvoBanner.textContent = evo.next
-          ? `${evo.label} · 다음 진화까지 ${evo.remain}승!`
-          : `${evo.label} 달성! 🦄`;
+        photoEvoBanner.textContent = evo.next ? `${evo.label} · 다음 진화까지 ${evo.remain}승!` : `${evo.label} 달성! 🦄`;
       } else {
         photoEvoBanner.classList.add('hidden');
       }
-
       renderSlotButtons();
       custPhotoPalette.checked = draftCustom.usePhotoPalette !== false;
       custPhotoBg.checked = draftCustom.usePhotoBg !== false;
     }
 
-    document.querySelectorAll('[data-slot-group]').forEach(group => {
-      const key = group.dataset.slotGroup;
-      group.querySelectorAll('[data-slot-val]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          draftCustom[key] = btn.dataset.slotVal;
-          renderSlotButtons();
-        });
-      });
-    });
-
-    custPhotoFile.addEventListener('change', async (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const { rawUrl, hue } = await readRawSquarePhoto(file);
-      draftCustom.babyRaw = rawUrl;
-      draftCustom.babyPhoto = await stylizeCharacter(rawUrl, draftCustom.babyDeco || 'ribbon');
-      draftCustom.photoHue = hue;
-      renderDraftPhotoPreview();
-      sfxHint();
-      e.target.value = '';
-    });
-
-    custDadFile.addEventListener('change', async (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const { rawUrl, hue } = await readRawSquarePhoto(file);
-      draftCustom.dadRaw = rawUrl;
-      draftCustom.dadPhoto = await stylizeCharacter(rawUrl, draftCustom.dadDeco || 'sunglasses');
-      if (draftCustom.photoHue == null) draftCustom.photoHue = hue;
-      renderDraftPhotoPreview();
-      sfxHint();
-      e.target.value = '';
-    });
-
-    custPhotoClear.addEventListener('click', () => {
-      draftCustom.babyPhoto = ''; draftCustom.babyRaw = '';
-      renderDraftPhotoPreview();
-    });
-
-    custDadClear.addEventListener('click', () => {
-      draftCustom.dadPhoto = ''; draftCustom.dadRaw = '';
-      renderDraftPhotoPreview();
-    });
-
-    document.getElementById('custom-btn').addEventListener('click', () => {
+    function openCustomModal() {
       draftCustom = { ...defaultCustom(), ...state.save.custom, extraStickers: [...(state.save.custom.extraStickers || [])] };
       custDaughter.value = draftCustom.daughterName || '';
       custIdol.value = draftCustom.idolName || '';
@@ -3083,9 +2911,36 @@
       drawCustomPickers();
       renderDraftCoupons();
       customModal.classList.remove('hidden');
-    });
+    }
+
+    document.getElementById('home-custom-btn').addEventListener('click', openCustomModal);
+    document.getElementById('play-custom-btn').addEventListener('click', openCustomModal);
     document.getElementById('custom-close').addEventListener('click', () => customModal.classList.add('hidden'));
     customModal.addEventListener('click', (e) => { if (e.target === customModal) customModal.classList.add('hidden'); });
+    document.querySelectorAll('[data-slot-group]').forEach(group => {
+      const key = group.dataset.slotGroup;
+      group.querySelectorAll('[data-slot-val]').forEach(btn => {
+        btn.addEventListener('click', () => { draftCustom[key] = btn.dataset.slotVal; renderSlotButtons(); });
+      });
+    });
+    custPhotoFile.addEventListener('change', async (e) => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const { rawUrl, hue } = await readRawSquarePhoto(f);
+      draftCustom.babyRaw = rawUrl;
+      draftCustom.babyPhoto = await stylizeCharacter(rawUrl, draftCustom.babyDeco || 'ribbon');
+      draftCustom.photoHue = hue;
+      renderDraftPhotoPreview(); sfxHint(); e.target.value = '';
+    });
+    custDadFile.addEventListener('change', async (e) => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const { rawUrl, hue } = await readRawSquarePhoto(f);
+      draftCustom.dadRaw = rawUrl;
+      draftCustom.dadPhoto = await stylizeCharacter(rawUrl, draftCustom.dadDeco || 'sunglasses');
+      if (draftCustom.photoHue == null) draftCustom.photoHue = hue;
+      renderDraftPhotoPreview(); sfxHint(); e.target.value = '';
+    });
+    custPhotoClear.addEventListener('click', () => { draftCustom.babyPhoto = ''; draftCustom.babyRaw = ''; renderDraftPhotoPreview(); });
+    custDadClear.addEventListener('click', () => { draftCustom.dadPhoto = ''; draftCustom.dadRaw = ''; renderDraftPhotoPreview(); });
     document.getElementById('cust-coupon-add').addEventListener('click', () => { addDraftCoupon('🎫', custCouponInput.value); custCouponInput.value = ''; });
     document.querySelectorAll('[data-quick-coupon]').forEach(btn => {
       btn.addEventListener('click', () => { const [em, nm] = btn.dataset.quickCoupon.split('|'); addDraftCoupon(em, nm); });
@@ -3106,41 +2961,62 @@
       customModal.classList.add('hidden');
     });
 
-    // Controls
-    document.querySelectorAll('[data-theme-btn]').forEach(btn => btn.addEventListener('click', () => applyTheme(btn.dataset.themeBtn)));
-    document.querySelectorAll('.diff-btn').forEach(btn => btn.addEventListener('click', () => newGame(btn.dataset.diff)));
-    document.getElementById('tut-banner-action').addEventListener('click', () => newGame('easy'));
-    document.getElementById('restart-btn').addEventListener('click', () => newGame(state.diff));
-    document.getElementById('win-face').addEventListener('click', () => newGame(state.diff));
-    document.getElementById('result-retry-btn').addEventListener('click', () => newGame(state.diff === 'tutorial' ? 'easy' : state.diff));
+    // Home & Play Navigation Wiring
+    document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+      btn.addEventListener('click', () => { applyTheme(btn.dataset.themeBtn); sfxOpen(); });
+    });
+    document.querySelectorAll('[data-home-diff]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedHomeDiff = btn.dataset.homeDiff;
+        document.querySelectorAll('[data-home-diff]').forEach(b => b.classList.toggle('active', b === btn));
+        sfxOpen();
+      });
+    });
+
+    document.getElementById('mega-start-btn').addEventListener('click', () => {
+      sfxStart();
+      haptic(20);
+      showScreen('play');
+      newGame(state.selectedHomeDiff);
+    });
+
+    document.getElementById('home-tut-btn').addEventListener('click', () => {
+      sfxStart();
+      showScreen('play');
+      newGame('tutorial');
+    });
+
+    document.getElementById('back-home-btn').addEventListener('click', () => { sfxOpen(); showScreen('home'); });
+    document.getElementById('result-home-btn').addEventListener('click', () => { sfxOpen(); showScreen('home'); });
+    document.getElementById('tut-banner-action').addEventListener('click', () => { sfxStart(); newGame('easy'); });
+    document.getElementById('win-face').addEventListener('click', () => { sfxOpen(); newGame(state.diff); });
+    document.getElementById('result-retry-btn').addEventListener('click', () => {
+      sfxStart();
+      newGame(state.diff === 'tutorial' ? 'easy' : state.diff);
+    });
     document.getElementById('hint-btn').addEventListener('click', useHint);
+    document.querySelectorAll('.mini-diff-btn').forEach(btn => {
+      btn.addEventListener('click', () => { sfxOpen(); newGame(btn.dataset.diff); });
+    });
     document.getElementById('cheer-card').addEventListener('click', () => {
       state.persona = state.persona === 'daughter' ? 'idol' : 'daughter';
       sfxOpen();
       say(state.won ? 'win' : (state.gameOver ? 'lose' : 'start'));
     });
-
-    const modeDig = document.getElementById('mode-dig');
-    const modeFlag = document.getElementById('mode-flag');
-    modeDig.addEventListener('click', () => { state.mode = 'dig'; modeDig.classList.add('active'); modeFlag.classList.remove('active'); });
-    modeFlag.addEventListener('click', () => { state.mode = 'flag'; modeFlag.classList.add('active'); modeDig.classList.remove('active'); });
     document.getElementById('sound-btn').addEventListener('click', (e) => {
       state.soundOn = !state.soundOn;
       e.currentTarget.textContent = state.soundOn ? '🔊' : '🔇';
     });
 
-    // Register SW quietly when hosted on https
+    // SW
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
 
-    // Boot
+    // Boot on Home Screen!
     updateHeartUI();
     applyTheme('princess');
-    newGame('easy');
-    if (!state.save.hideTut) {
-      setTimeout(openTutorial, 250);
-    }
+    showScreen('home');
   </script>
 </body>
 </html>

@@ -756,6 +756,79 @@
       flex-shrink: 0;
     }
 
+    .cell-avatar {
+      width: 82%;
+      height: 82%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+      pointer-events: none;
+    }
+
+    .char-dual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .char-card {
+      background: #fff;
+      border: 1.5px solid var(--card-border);
+      border-radius: 16px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .char-avatar-prev {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid var(--accent);
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .slot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .slot-btns {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .slot-chip {
+      border: 1.5px solid var(--card-border);
+      background: #fff;
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .slot-chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+
     /* Modals */
     .modal-backdrop {
       position: fixed;
@@ -1188,23 +1261,67 @@
 
       <div class="section-box">
         <div class="field-label">
-          <span>0️⃣ 아기 사진 넣기 (자동 테마 & 성장 캐릭터!)</span>
+          <span>0️⃣ 우리 가족 캐릭터 만들기 (아기 & 남편)</span>
           <span style="color:var(--text-muted);font-weight:600;">🔒 기기내 저장</span>
         </div>
-        <div style="display:flex;gap:6px;align-items:center;">
-          <label for="cust-photo-file" class="pill-btn primary" style="flex:1;height:36px;cursor:pointer;">
-            📷 사진 고르기 (앨범/카메라)
-          </label>
-          <input id="cust-photo-file" type="file" accept="image/*" class="hidden" />
-          <button id="cust-photo-clear" type="button" class="pill-btn hidden" style="height:36px;">지우기</button>
-        </div>
-        <div id="photo-preview-box" class="photo-preview-box hidden">
-          <img id="photo-preview-thumb" class="photo-preview-thumb" alt="아기 사진 미리보기" />
-          <div style="min-width:0;flex:1;font-size:12px;line-height:1.4;">
-            <div id="photo-evo-title" style="font-weight:900;color:var(--accent-text);">Lv.1 🍼 아기 새싹 요정</div>
-            <div id="photo-evo-desc" style="color:var(--text-muted);font-weight:600;">이길 때마다 왕관·날개·오라가 진화해요!</div>
+
+        <div class="char-dual">
+          <!-- Baby -->
+          <div class="char-card">
+            <div id="baby-prev-wrap" class="char-avatar-prev">👶</div>
+            <div style="font-size:12px;font-weight:900;">👶 아기 캐릭터</div>
+            <div style="display:flex;gap:4px;width:100%;">
+              <label for="cust-photo-file" class="pill-btn primary" style="flex:1;height:28px;font-size:11px;cursor:pointer;">사진</label>
+              <input id="cust-photo-file" type="file" accept="image/*" class="hidden" />
+              <button id="cust-photo-clear" type="button" class="pill-btn hidden" style="height:28px;font-size:11px;padding:0 7px;">✕</button>
+            </div>
+            <div id="baby-deco-row" class="picker-row" style="justify-content:center;gap:3px;"></div>
+          </div>
+
+          <!-- Dad -->
+          <div class="char-card">
+            <div id="dad-prev-wrap" class="char-avatar-prev">👨</div>
+            <div style="font-size:12px;font-weight:900;">👨 남편 캐릭터</div>
+            <div style="display:flex;gap:4px;width:100%;">
+              <label for="cust-dad-file" class="pill-btn primary" style="flex:1;height:28px;font-size:11px;cursor:pointer;">사진</label>
+              <input id="cust-dad-file" type="file" accept="image/*" class="hidden" />
+              <button id="cust-dad-clear" type="button" class="pill-btn hidden" style="height:28px;font-size:11px;padding:0 7px;">✕</button>
+            </div>
+            <div id="dad-deco-row" class="picker-row" style="justify-content:center;gap:3px;"></div>
           </div>
         </div>
+
+        <div id="photo-evo-banner" class="hidden" style="font-size:11.5px;font-weight:800;color:var(--accent-text);background:#fff;padding:6px 10px;border-radius:10px;border:1px solid var(--card-border);text-align:center;"></div>
+
+        <!-- Element Slot Assignment -->
+        <div style="background:#fff;border:1px solid var(--card-border);border-radius:13px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;">
+          <div style="font-size:11.5px;font-weight:900;color:var(--text-muted);">🎮 각 요소에 캐릭터 배치하기</div>
+          <div class="slot-row">
+            <span>응원단 마스코트</span>
+            <div class="slot-btns" data-slot-group="mascotSlot">
+              <button type="button" data-slot-val="default" class="slot-chip">기본</button>
+              <button type="button" data-slot-val="baby" class="slot-chip">👶아기</button>
+              <button type="button" data-slot-val="dad" class="slot-chip">👨남편</button>
+            </div>
+          </div>
+          <div class="slot-row">
+            <span>숨은 친구 (지뢰)</span>
+            <div class="slot-btns" data-slot-group="mineSlot">
+              <button type="button" data-slot-val="default" class="slot-chip">기본</button>
+              <button type="button" data-slot-val="baby" class="slot-chip">👶아기</button>
+              <button type="button" data-slot-val="dad" class="slot-chip">👨남편</button>
+            </div>
+          </div>
+          <div class="slot-row">
+            <span>깃발 표시</span>
+            <div class="slot-btns" data-slot-group="flagSlot">
+              <button type="button" data-slot-val="default" class="slot-chip">기본</button>
+              <button type="button" data-slot-val="baby" class="slot-chip">👶아기</button>
+              <button type="button" data-slot-val="dad" class="slot-chip">👨남편</button>
+            </div>
+          </div>
+        </div>
+
         <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer;">
           <input id="cust-photo-palette" type="checkbox" checked />
           사진 색감에 맞춰 배경·버튼 색 자동 바꾸기
@@ -1375,10 +1492,41 @@
         flagEmoji: '',
         extraStickers: [],
         babyPhoto: '',
+        babyRaw: '',
+        babyDeco: 'ribbon',
+        dadPhoto: '',
+        dadRaw: '',
+        dadDeco: 'sunglasses',
+        mascotSlot: 'baby', // default | baby | dad
+        mineSlot: 'dad',    // default | baby | dad
+        flagSlot: 'baby',   // default | baby | dad
         photoHue: null,
         usePhotoPalette: true,
         usePhotoBg: true,
       };
+    }
+
+    const DECO_OPTIONS = [
+      { id: 'none', icon: '✨' },
+      { id: 'bunny', icon: '🐰' },
+      { id: 'crown', icon: '👑' },
+      { id: 'ribbon', icon: '🎀' },
+      { id: 'sunglasses', icon: '😎' },
+    ];
+
+    function getSlotPhoto(slotKey) {
+      const cust = state.save.custom;
+      const choice = cust[slotKey] || 'default';
+      if (choice === 'baby' && cust.babyPhoto) return cust.babyPhoto;
+      if (choice === 'dad' && cust.dadPhoto) return cust.dadPhoto;
+      return '';
+    }
+
+    function getMineLabel() {
+      const cust = state.save.custom;
+      if (cust.mineSlot === 'dad' && cust.dadPhoto) return '남편';
+      if (cust.mineSlot === 'baby' && cust.babyPhoto) return (cust.daughterName || '아기');
+      return cust.mineEmoji ? '숨은 친구' : THEMES[state.theme].mineName;
     }
 
     const EVO_STAGES = [
@@ -1625,10 +1773,11 @@
 
     function applyPhotoVisuals() {
       const cust = state.save.custom;
-      const hasPhoto = !!cust.babyPhoto;
+      const bgSrc = cust.babyPhoto || cust.dadPhoto || '';
+      const hasPhoto = !!bgSrc;
       if (hasPhoto && cust.usePhotoBg) {
-        bgPhotoLayer.style.backgroundImage = `url(${cust.babyPhoto})`;
-        bgPhotoLayer.style.opacity = '0.28';
+        bgPhotoLayer.style.backgroundImage = `url(${bgSrc})`;
+        bgPhotoLayer.style.opacity = '0.26';
       } else {
         bgPhotoLayer.style.opacity = '0';
         bgPhotoLayer.style.backgroundImage = 'none';
@@ -1642,13 +1791,12 @@
 
     function updateMascot() {
       const p = PERSONAS[state.persona];
-      const cust = state.save.custom;
-      const hasPhoto = !!cust.babyPhoto;
+      const mascotSrc = getSlotPhoto('mascotSlot');
       const evo = getEvolution(state.save.wins);
-      if (hasPhoto) {
+      if (mascotSrc) {
         mascotWrapEl.classList.add('has-photo');
         mascotWrapEl.style.setProperty('--evo-ring', evo.ring);
-        mascotWrapEl.innerHTML = `<img class="mascot-img" src="${cust.babyPhoto}" alt="아기 캐릭터" /><span class="mascot-badge">${evo.badge}</span>`;
+        mascotWrapEl.innerHTML = `<img class="mascot-img" src="${mascotSrc}" alt="가족 캐릭터" /><span class="mascot-badge">${evo.badge}</span>`;
         evoBarWrap.classList.remove('hidden');
         evoFill.style.width = `${evo.pct}%`;
         evoText.textContent = evo.next ? `Lv.${evo.lv} (다음 진화 ${evo.remain}승)` : `Lv.${evo.lv} MAX!`;
@@ -2038,9 +2186,14 @@
       say('lose');
       updateTutorialBanner();
       renderBoard();
-      const mineLabel = state.save.custom.mineEmoji ? '숨은 친구' : THEMES[state.theme].mineName;
-      resultEmoji.textContent = getActiveMineEmoji();
-      resultTitle.textContent = `앗! ${mineLabel} 발견!`;
+      const mineLabel = getMineLabel();
+      const minePhoto = getSlotPhoto('mineSlot');
+      if (minePhoto) {
+        resultEmoji.innerHTML = `<img src="${minePhoto}" alt="${mineLabel}" style="width:66px;height:66px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);box-shadow:0 6px 14px rgba(0,0,0,0.16);" />`;
+      } else {
+        resultEmoji.textContent = getActiveMineEmoji();
+      }
+      resultTitle.textContent = `앗! ${mineLabel} 발견! 😆`;
       resultDesc.textContent = '괜찮아요! 바로 새 판 눌러서 다시 팡팡 깨봐요 💪';
       resultReward.classList.add('hidden');
       resultOverlay.classList.remove('hidden');
@@ -2050,6 +2203,8 @@
       boardEl.style.gridTemplateColumns = `repeat(${state.cols}, minmax(0, 1fr))`;
       boardEl.innerHTML = '';
       const sizeClass = state.cols === 5 ? 'size-6' : `size-${state.cols}`;
+      const minePhoto = getSlotPhoto('mineSlot');
+      const flagPhoto = getSlotPhoto('flagSlot');
 
       for (let r = 0; r < state.rows; r++) {
         for (let c = 0; c < state.cols; c++) {
@@ -2066,7 +2221,8 @@
               cell.waveDelay = -1;
             }
             if (cell.mine) {
-              btn.textContent = getActiveMineEmoji();
+              if (minePhoto) btn.innerHTML = `<img class="cell-avatar" src="${minePhoto}" alt="숨은 캐릭터" />`;
+              else btn.textContent = getActiveMineEmoji();
               if (cell.hit) btn.classList.add('mine-hit');
             } else if (cell.adj > 0) {
               btn.textContent = cell.adj;
@@ -2075,7 +2231,8 @@
           } else {
             btn.classList.add('hidden-tile');
             if (cell.flagged) {
-              btn.textContent = getActiveFlagEmoji();
+              if (flagPhoto) btn.innerHTML = `<img class="cell-avatar" src="${flagPhoto}" alt="깃발 캐릭터" />`;
+              else btn.textContent = getActiveFlagEmoji();
               if (cell.shielded) btn.classList.add('shielded');
             }
           }
@@ -2325,10 +2482,13 @@
 
     const custPhotoFile = document.getElementById('cust-photo-file');
     const custPhotoClear = document.getElementById('cust-photo-clear');
-    const photoPreviewBox = document.getElementById('photo-preview-box');
-    const photoPreviewThumb = document.getElementById('photo-preview-thumb');
-    const photoEvoTitle = document.getElementById('photo-evo-title');
-    const photoEvoDesc = document.getElementById('photo-evo-desc');
+    const custDadFile = document.getElementById('cust-dad-file');
+    const custDadClear = document.getElementById('cust-dad-clear');
+    const babyPrevWrap = document.getElementById('baby-prev-wrap');
+    const dadPrevWrap = document.getElementById('dad-prev-wrap');
+    const babyDecoRow = document.getElementById('baby-deco-row');
+    const dadDecoRow = document.getElementById('dad-deco-row');
+    const photoEvoBanner = document.getElementById('photo-evo-banner');
     const custPhotoPalette = document.getElementById('cust-photo-palette');
     const custPhotoBg = document.getElementById('cust-photo-bg');
 
@@ -2336,7 +2496,7 @@
       r /= 255; g /= 255; b /= 255;
       const max = Math.max(r, g, b), min = Math.min(r, g, b);
       const d = max - min;
-      if (d < 0.05) return 340; // warm soft pink fallback for neutral tones
+      if (d < 0.05) return 340;
       let h = 0;
       if (max === r) h = ((g - b) / d + (g < b ? 6 : 0));
       else if (max === g) h = ((b - r) / d + 2);
@@ -2344,35 +2504,31 @@
       return Math.round(h * 60);
     }
 
-    function processPhotoFile(file) {
+    function readRawSquarePhoto(file) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
-            const maxDim = 260;
-            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-            const w = Math.max(1, Math.round(img.width * scale));
-            const h = Math.max(1, Math.round(img.height * scale));
+            const size = 220;
             const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
+            canvas.width = size;
+            canvas.height = size;
             const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
 
-            // Sample average vibrant color for auto-theme palette
-            const data = ctx.getImageData(0, 0, w, h).data;
+            const data = ctx.getImageData(0, 0, size, size).data;
             let rs = 0, gs = 0, bs = 0, cnt = 0;
-            for (let i = 0; i < data.length; i += 16) {
+            for (let i = 0; i < data.length; i += 20) {
               const r = data[i], g = data[i + 1], b = data[i + 2];
               const lum = (r + g + b) / 3;
-              if (lum > 35 && lum < 235) {
-                rs += r; gs += g; bs += b; cnt++;
-              }
+              if (lum > 35 && lum < 235) { rs += r; gs += g; bs += b; cnt++; }
             }
             const hue = cnt > 0 ? rgbToHue(rs / cnt, gs / cnt, bs / cnt) : 340;
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
-            resolve({ dataUrl, hue });
+            resolve({ rawUrl: canvas.toDataURL('image/jpeg', 0.85), hue });
           };
           img.src = reader.result;
         };
@@ -2380,41 +2536,173 @@
       });
     }
 
-    function renderDraftPhotoPreview() {
-      const hasPhoto = !!(draftCustom && draftCustom.babyPhoto);
-      const evo = getEvolution(state.save.wins);
-      photoPreviewBox.classList.toggle('hidden', !hasPhoto);
-      custPhotoClear.classList.toggle('hidden', !hasPhoto);
-      if (hasPhoto) {
-        photoPreviewThumb.src = draftCustom.babyPhoto;
-        photoEvoTitle.textContent = evo.label;
-        photoEvoDesc.textContent = evo.next
-          ? `앞으로 ${evo.remain}승 더 하면 다음 단계로 진화해요! ✨`
-          : '최고 레벨 달성! 무지개 슈퍼스타 완성 🦄';
-      }
-      custPhotoPalette.checked = draftCustom ? draftCustom.usePhotoPalette !== false : true;
-      custPhotoBg.checked = draftCustom ? draftCustom.usePhotoBg !== false : true;
+    function stylizeCharacter(rawUrl, deco) {
+      return new Promise((resolve) => {
+        if (!rawUrl) { resolve(''); return; }
+        const img = new Image();
+        img.onload = () => {
+          const size = 220;
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+
+          // Soft circular sticker crop + vibrant cartoon-like brightness/saturation
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(size / 2, size / 2, size / 2 - 8, 0, Math.PI * 2);
+          ctx.closePath();
+          ctx.clip();
+          ctx.filter = 'brightness(1.06) contrast(1.06) saturate(1.22)';
+          ctx.drawImage(img, 0, 0, size, size);
+          ctx.filter = 'none';
+          // Warm pastel sheen
+          const grad = ctx.createRadialGradient(size * 0.3, size * 0.25, 10, size / 2, size / 2, size / 2);
+          grad.addColorStop(0, 'rgba(255, 240, 248, 0.16)');
+          grad.addColorStop(1, 'rgba(255, 210, 232, 0.08)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, size, size);
+          ctx.restore();
+
+          // Cute sticker border
+          ctx.lineWidth = 8;
+          ctx.strokeStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(size / 2, size / 2, size / 2 - 8, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Character decoration overlay
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          if (deco === 'crown') {
+            ctx.font = '68px sans-serif';
+            ctx.fillText('👑', size / 2, 34);
+          } else if (deco === 'ribbon') {
+            ctx.font = '62px sans-serif';
+            ctx.fillText('🎀', size * 0.72, 38);
+          } else if (deco === 'bunny') {
+            ctx.font = '74px sans-serif';
+            ctx.fillText('🐰', size / 2, 34);
+          } else if (deco === 'sunglasses') {
+            ctx.font = '64px sans-serif';
+            ctx.fillText('😎', size * 0.76, size * 0.76);
+          }
+
+          resolve(canvas.toDataURL('image/png'));
+        };
+        img.src = rawUrl;
+      });
     }
+
+    function renderDecoRow(container, activeDeco, onPick) {
+      container.innerHTML = '';
+      DECO_OPTIONS.forEach(opt => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `slot-chip ${activeDeco === opt.id ? 'active' : ''}`;
+        b.style.padding = '2px 5px';
+        b.style.fontSize = '12px';
+        b.textContent = opt.icon;
+        b.addEventListener('click', () => onPick(opt.id));
+        container.appendChild(b);
+      });
+    }
+
+    function renderSlotButtons() {
+      document.querySelectorAll('[data-slot-group]').forEach(group => {
+        const key = group.dataset.slotGroup;
+        const val = draftCustom[key] || 'default';
+        group.querySelectorAll('[data-slot-val]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.slotVal === val);
+        });
+      });
+    }
+
+    function renderDraftPhotoPreview() {
+      const hasBaby = !!draftCustom.babyPhoto;
+      const hasDad = !!draftCustom.dadPhoto;
+      custPhotoClear.classList.toggle('hidden', !hasBaby);
+      custDadClear.classList.toggle('hidden', !hasDad);
+
+      babyPrevWrap.innerHTML = hasBaby
+        ? `<img src="${draftCustom.babyPhoto}" alt="아기 캐릭터" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
+        : '👶';
+      dadPrevWrap.innerHTML = hasDad
+        ? `<img src="${draftCustom.dadPhoto}" alt="남편 캐릭터" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
+        : '👨';
+
+      renderDecoRow(babyDecoRow, draftCustom.babyDeco || 'ribbon', async (id) => {
+        draftCustom.babyDeco = id;
+        if (draftCustom.babyRaw) draftCustom.babyPhoto = await stylizeCharacter(draftCustom.babyRaw, id);
+        renderDraftPhotoPreview();
+      });
+      renderDecoRow(dadDecoRow, draftCustom.dadDeco || 'sunglasses', async (id) => {
+        draftCustom.dadDeco = id;
+        if (draftCustom.dadRaw) draftCustom.dadPhoto = await stylizeCharacter(draftCustom.dadRaw, id);
+        renderDraftPhotoPreview();
+      });
+
+      const evo = getEvolution(state.save.wins);
+      if (hasBaby || hasDad) {
+        photoEvoBanner.classList.remove('hidden');
+        photoEvoBanner.textContent = evo.next
+          ? `${evo.label} · 다음 진화까지 ${evo.remain}승!`
+          : `${evo.label} 달성! 🦄`;
+      } else {
+        photoEvoBanner.classList.add('hidden');
+      }
+
+      renderSlotButtons();
+      custPhotoPalette.checked = draftCustom.usePhotoPalette !== false;
+      custPhotoBg.checked = draftCustom.usePhotoBg !== false;
+    }
+
+    document.querySelectorAll('[data-slot-group]').forEach(group => {
+      const key = group.dataset.slotGroup;
+      group.querySelectorAll('[data-slot-val]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          draftCustom[key] = btn.dataset.slotVal;
+          renderSlotButtons();
+        });
+      });
+    });
 
     custPhotoFile.addEventListener('change', async (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      const { dataUrl, hue } = await processPhotoFile(file);
-      draftCustom.babyPhoto = dataUrl;
+      const { rawUrl, hue } = await readRawSquarePhoto(file);
+      draftCustom.babyRaw = rawUrl;
+      draftCustom.babyPhoto = await stylizeCharacter(rawUrl, draftCustom.babyDeco || 'ribbon');
       draftCustom.photoHue = hue;
       renderDraftPhotoPreview();
       sfxHint();
       e.target.value = '';
     });
 
+    custDadFile.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const { rawUrl, hue } = await readRawSquarePhoto(file);
+      draftCustom.dadRaw = rawUrl;
+      draftCustom.dadPhoto = await stylizeCharacter(rawUrl, draftCustom.dadDeco || 'sunglasses');
+      if (draftCustom.photoHue == null) draftCustom.photoHue = hue;
+      renderDraftPhotoPreview();
+      sfxHint();
+      e.target.value = '';
+    });
+
     custPhotoClear.addEventListener('click', () => {
-      draftCustom.babyPhoto = '';
-      draftCustom.photoHue = null;
+      draftCustom.babyPhoto = ''; draftCustom.babyRaw = '';
+      renderDraftPhotoPreview();
+    });
+
+    custDadClear.addEventListener('click', () => {
+      draftCustom.dadPhoto = ''; draftCustom.dadRaw = '';
       renderDraftPhotoPreview();
     });
 
     document.getElementById('custom-btn').addEventListener('click', () => {
-      draftCustom = { ...state.save.custom, extraStickers: [...(state.save.custom.extraStickers || [])] };
+      draftCustom = { ...defaultCustom(), ...state.save.custom, extraStickers: [...(state.save.custom.extraStickers || [])] };
       custDaughter.value = draftCustom.daughterName || '';
       custIdol.value = draftCustom.idolName || '';
       custCouponInput.value = '';

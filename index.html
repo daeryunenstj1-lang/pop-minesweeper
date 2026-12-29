@@ -366,14 +366,87 @@
       margin-top: 1px;
     }
 
-    /* Board */
+    /* Classic Windows Minesweeper Frame */
     .board-wrap {
       background: var(--board-bg);
-      border: 3px solid var(--board-border);
-      border-radius: 26px;
-      padding: 10px;
+      border-radius: 10px;
+      padding: 9px;
       position: relative;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.09), inset 0 2px 0 rgba(255, 255, 255, 0.7);
+      border-top: 4px solid #ffffff;
+      border-left: 4px solid #ffffff;
+      border-right: 4px solid var(--cell-hidden-shadow);
+      border-bottom: 4px solid var(--cell-hidden-shadow);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+    }
+
+    .win-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      margin-bottom: 8px;
+      background: var(--board-bg);
+      border-top: 3px solid var(--cell-hidden-shadow);
+      border-left: 3px solid var(--cell-hidden-shadow);
+      border-right: 3px solid #ffffff;
+      border-bottom: 3px solid #ffffff;
+    }
+
+    .lcd-box {
+      background: #1a0c14;
+      color: #ff4d7d;
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      line-height: 1;
+      padding: 5px 8px;
+      min-width: 62px;
+      text-align: center;
+      border-top: 2px solid #5c3a4a;
+      border-left: 2px solid #5c3a4a;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      text-shadow: 0 0 8px rgba(255, 77, 125, 0.55);
+      font-variant-numeric: tabular-nums;
+    }
+
+    [data-theme="idol"] .lcd-box {
+      color: #c89bff;
+      text-shadow: 0 0 8px rgba(200, 155, 255, 0.6);
+    }
+
+    .win-face-btn {
+      width: 42px;
+      height: 42px;
+      background: var(--board-bg);
+      border-top: 3px solid #ffffff;
+      border-left: 3px solid #ffffff;
+      border-right: 3px solid var(--cell-hidden-shadow);
+      border-bottom: 3px solid var(--cell-hidden-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      cursor: pointer;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .win-face-btn:active {
+      border-top: 3px solid var(--cell-hidden-shadow);
+      border-left: 3px solid var(--cell-hidden-shadow);
+      border-right: 3px solid #ffffff;
+      border-bottom: 3px solid #ffffff;
+      transform: translateY(1px);
+    }
+
+    .board-inset {
+      border-top: 3px solid var(--cell-hidden-shadow);
+      border-left: 3px solid var(--cell-hidden-shadow);
+      border-right: 3px solid #ffffff;
+      border-bottom: 3px solid #ffffff;
+      background: var(--cell-hidden-shadow);
     }
 
     .board-shake {
@@ -382,50 +455,50 @@
 
     @keyframes boardBounce {
       0%, 100% { transform: scale(1) translateY(0); }
-      30% { transform: scale(1.015) translateY(-2px); }
-      60% { transform: scale(0.992) translateY(1px); }
+      30% { transform: scale(1.012) translateY(-1px); }
+      60% { transform: scale(0.994) translateY(1px); }
     }
 
     .board {
       display: grid;
-      gap: 5px;
+      gap: 0;
       width: 100%;
     }
 
     .cell {
       aspect-ratio: 1 / 1;
-      border-radius: 11px;
+      border-radius: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
+      font-family: "Arial Black", "Trebuchet MS", -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1;
       padding: 0;
       position: relative;
       cursor: pointer;
-      transition: transform 0.09s ease, filter 0.12s ease;
     }
 
     .cell.hidden-tile {
       background: var(--cell-hidden);
-      border: 1.5px solid rgba(255, 255, 255, 0.75);
-      box-shadow: 0 3.5px 0 var(--cell-hidden-shadow), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+      border-top: 3px solid #ffffff;
+      border-left: 3px solid #ffffff;
+      border-right: 3px solid var(--cell-hidden-shadow);
+      border-bottom: 3px solid var(--cell-hidden-shadow);
     }
 
     .cell.hidden-tile:hover {
-      background: var(--cell-hidden-hover);
-      transform: translateY(-1px);
+      filter: brightness(1.04);
     }
 
     .cell.hidden-tile:active {
-      transform: translateY(2.5px) scale(0.94);
-      box-shadow: 0 1px 0 var(--cell-hidden-shadow);
+      border: 1px solid var(--cell-open-border);
+      background: var(--cell-open);
     }
 
     .cell.open-tile {
       background: var(--cell-open);
       border: 1px solid var(--cell-open-border);
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
       cursor: default;
     }
 
@@ -434,56 +507,60 @@
     }
 
     .cell.wave-pop {
-      animation: juicyPop 0.28s cubic-bezier(0.22, 1.4, 0.36, 1) backwards;
+      animation: juicyPop 0.22s ease-out backwards;
     }
 
     @keyframes juicyPop {
-      0% { transform: scale(0.4) rotate(-8deg); opacity: 0.35; filter: brightness(1.4); }
-      65% { transform: scale(1.12) rotate(2deg); opacity: 1; filter: brightness(1.1); }
-      100% { transform: scale(1) rotate(0); opacity: 1; filter: brightness(1); }
+      0% { transform: scale(0.7); opacity: 0.55; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
     }
 
     .cell.mine-hit {
-      background: #ffe0e6 !important;
-      border-color: #f0809c !important;
+      background: #ff2e55 !important;
+      border: 1px solid #b81432 !important;
       animation: mineShake 0.36s ease;
+    }
+
+    .cell.wrong-flag {
+      background: #ffd6e0 !important;
     }
 
     @keyframes mineShake {
       0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-4px) rotate(-4deg); }
-      40% { transform: translateX(4px) rotate(4deg); }
-      60% { transform: translateX(-3px); }
-      80% { transform: translateX(3px); }
-    }
-
-    .cell.shielded {
-      background: #fff0f7 !important;
-      border-color: #f472b6 !important;
-      box-shadow: 0 0 0 2.5px rgba(244, 114, 182, 0.45), 0 3px 0 var(--cell-hidden-shadow);
+      20% { transform: translateX(-3px); }
+      40% { transform: translateX(3px); }
+      60% { transform: translateX(-2px); }
+      80% { transform: translateX(2px); }
     }
 
     .cell.hint-glow {
       animation: hintPulse 0.9s ease-in-out 2;
+      z-index: 4;
     }
 
     @keyframes hintPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 196, 61, 0.9); }
-      50% { box-shadow: 0 0 0 6px rgba(255, 196, 61, 0); }
+      0%, 100% { box-shadow: inset 0 0 0 3px rgba(255, 196, 61, 0.95); }
+      50% { box-shadow: inset 0 0 0 0 rgba(255, 196, 61, 0); }
     }
 
-    .num-1 { color: #2b82d9; }
-    .num-2 { color: #259c5b; }
-    .num-3 { color: #e64579; }
-    .num-4 { color: #7a46e0; }
-    .num-5 { color: #dc721f; }
-    .num-6 { color: #1597a8; }
-    .num-7 { color: #5b436e; }
-    .num-8 { color: #8c6e73; }
+    /* Classic Windows Minesweeper Exact Number Colors */
+    .num-1 { color: #0000ff; }
+    .num-2 { color: #008000; }
+    .num-3 { color: #ff0000; }
+    .num-4 { color: #000080; }
+    .num-5 { color: #800000; }
+    .num-6 { color: #008080; }
+    .num-7 { color: #000000; }
+    .num-8 { color: #666666; }
 
-    .size-6 { font-size: 20px; }
-    .size-8 { font-size: 17px; }
-    .size-10 { font-size: 14px; }
+    .size-5 { font-size: 26px; }
+    .size-6 { font-size: 22px; }
+    .size-8 { font-size: 19px; }
+    .size-9 { font-size: 18px; }
+    .size-10 { font-size: 16px; }
+    .size-12 { font-size: 14px; }
+    .size-14 { font-size: 12px; }
 
     /* Combo Floating Toast */
     .combo-toast {
@@ -1094,7 +1171,7 @@
     <header class="card header">
       <div class="header-top">
         <div class="title-wrap">
-          <h1 id="game-title"><span>🎀</span><span>팡팡 지뢰찾기</span></h1>
+          <h1 id="game-title"><span>💖</span><span>팡팡 지뢰찾기</span></h1>
           <p>시원하게 팡팡 깨는 힐링 미니게임</p>
         </div>
         <div class="icon-row">
@@ -1109,7 +1186,7 @@
 
       <div class="header-sub">
         <div class="theme-switch">
-          <button data-theme-btn="princess" class="theme-btn active">🎀 핑크공주</button>
+          <button data-theme-btn="princess" class="theme-btn active">💖 핑크공주</button>
           <button data-theme-btn="idol" class="theme-btn">💜 최애콘서트</button>
         </div>
         <button id="heart-timer-btn" class="heart-timer" title="하트 충전 타이머 (클릭: 시작/일시정지)">
@@ -1141,9 +1218,9 @@
       <div class="diff-row">
         <div class="diff-group">
           <button data-diff="tutorial" class="diff-btn">🎓 연습</button>
-          <button data-diff="easy" class="diff-btn active">쉬움 6×6</button>
-          <button data-diff="normal" class="diff-btn">보통 8×8</button>
-          <button data-diff="hard" class="diff-btn">도전 10×10</button>
+          <button data-diff="easy" class="diff-btn active">초급 9×9</button>
+          <button data-diff="normal" class="diff-btn">중급 12×12</button>
+          <button data-diff="hard" class="diff-btn">고급 14×14</button>
         </div>
         <button id="restart-btn" class="pill-btn">🔄 새 판</button>
       </div>
@@ -1151,7 +1228,7 @@
       <div class="hud-grid">
         <div class="hud-box">
           <div id="hud-mine-label" class="hud-label">남은 🐛</div>
-          <div id="hud-mines" class="hud-val">5</div>
+          <div id="hud-mines" class="hud-val">10</div>
         </div>
         <div class="hud-box">
           <div class="hud-label">시간 ⏱️</div>
@@ -1164,14 +1241,23 @@
       </div>
     </section>
 
-    <!-- Game Board -->
+    <!-- Classic Windows Minesweeper Board -->
     <section id="board-wrap" class="board-wrap">
       <div id="tut-banner" class="tut-banner hidden">
         <span id="tut-banner-text">반짝이는 칸을 눌러보세요!</span>
         <button id="tut-banner-action" type="button" class="pill-btn" style="height:26px;font-size:11px;">나가기</button>
       </div>
-      <div id="combo-toast" class="combo-toast">팡! 8칸 연쇄! ✨</div>
-      <div id="board" class="board"></div>
+
+      <div class="win-topbar">
+        <div id="win-counter" class="lcd-box">010</div>
+        <button id="win-face" type="button" class="win-face-btn" title="클릭하면 새 게임!">😊</button>
+        <div id="win-timer" class="lcd-box">000</div>
+      </div>
+
+      <div class="board-inset">
+        <div id="combo-toast" class="combo-toast">팡! 8칸 연쇄! ✨</div>
+        <div id="board" class="board"></div>
+      </div>
 
       <div id="result-overlay" class="result-overlay hidden">
         <div class="result-box">
@@ -1190,7 +1276,7 @@
         <span>⛏️</span><span>열기 모드</span>
       </button>
       <button id="mode-flag" class="mode-btn" type="button">
-        <span id="mode-flag-icon">🎀</span><span>표시 모드</span>
+        <span id="mode-flag-icon">💖</span><span>표시 모드</span>
       </button>
     </div>
 
@@ -1367,13 +1453,13 @@
     const THEMES = {
       princess: {
         title: '팡팡 지뢰찾기',
-        titleIcon: '🎀',
+        titleIcon: '💖',
         mine: '🐛',
-        flag: '🎀',
+        flag: '💖',
         mineName: '애벌레',
         themeColor: '#ff6b9d',
-        confetti: ['🎀', '💖', '🍓', '👑', '✨', '🧁'],
-        burst: ['💖', '✨', '🌸', '🎀'],
+        confetti: ['💖', '💗', '💕', '🍓', '👑', '✨'],
+        burst: ['💖', '💕', '💗', '✨'],
         persona: 'daughter',
       },
       idol: {
@@ -1395,7 +1481,7 @@
         mascot: '👧',
         start: [
           '엄마 파이팅! 첫 칸은 무조건 시원하게 팡 열려요 💕',
-          '엄마, 이 판 시원하게 깨고 나랑 놀아줘~ 🎀',
+          '엄마, 이 판 시원하게 깨고 나랑 놀아줘~ 💖',
           '엄마 천재! 조심조심 팡팡 열어보자! ✨'
         ],
         cascade: [
@@ -1403,11 +1489,8 @@
           '대박!! 엄마 손이 마법 손인가 봐~ 💖',
         ],
         flag: [
-          '찾았다! 여기에 리본 콕! 🎀',
+          '찾았다! 여기에 하트 콕! 💖',
           '엄마 눈 완전 매서워~ 들켰네! 😉',
-        ],
-        shield: [
-          '휴~ 내가 하트 쉴드로 막아줬어! 괜찮아 엄마? 🛡️💕',
         ],
         hint: [
           '내가 돋보기로 안전한 칸 찾아줬지롱! 🔍',
@@ -1437,9 +1520,6 @@
           '표시하는 손길까지 완벽해... 반칙이에요 💜',
           '오, 정확하게 찾아냈네요! 천재 만재!',
         ],
-        shield: [
-          '위험했어요! 내가 하트 쉴드로 딱 막아줬죠 😉🛡️',
-        ],
         hint: [
           '비밀인데... 반짝이는 저 칸은 안전해요. 쉿! ✨',
         ],
@@ -1455,10 +1535,10 @@
     };
 
     const STICKERS = [
-      { id: 'ribbon', emoji: '🎀', name: '핑크 리본' },
+      { id: 'ribbon', emoji: '💖', name: '핑크 하트' },
       { id: 'strawberry', emoji: '🍓', name: '딸래미 딸기' },
       { id: 'lightstick', emoji: '🪄', name: '응원봉 마스터' },
-      { id: 'photocard', emoji: '💖', name: '심쿵 포토카드' },
+      { id: 'photocard', emoji: '💕', name: '심쿵 포토카드' },
       { id: 'crown', emoji: '👑', name: '우리집 공주님' },
       { id: 'star', emoji: '🌟', name: '1열의 기적' },
       { id: 'mic', emoji: '🎤', name: '앙코르 요정' },
@@ -1469,13 +1549,13 @@
     ];
 
     const MINE_OPTIONS = ['🐛', '👻', '💩', '🦔', '🐝', '🐱', '💣'];
-    const FLAG_OPTIONS = ['🎀', '💜', '🍓', '💖', '🌸', '👑', '⭐'];
+    const FLAG_OPTIONS = ['💖', '💗', '💕', '💜', '🍓', '👑', '⭐'];
 
     const DIFFS = {
       tutorial: { rows: 5, cols: 5, mines: 2, label: '연습' },
-      easy: { rows: 6, cols: 6, mines: 5, label: '쉬움' },
-      normal: { rows: 8, cols: 8, mines: 10, label: '보통' },
-      hard: { rows: 10, cols: 10, mines: 16, label: '도전' },
+      easy: { rows: 9, cols: 9, mines: 10, label: '초급' },
+      normal: { rows: 12, cols: 12, mines: 22, label: '중급' },
+      hard: { rows: 14, cols: 14, mines: 35, label: '고급' },
     };
 
     const STORE_KEY = 'pop_minesweeper_app_v2';
@@ -1506,7 +1586,7 @@
       { id: 'none', icon: '✨' },
       { id: 'bunny', icon: '🐰' },
       { id: 'crown', icon: '👑' },
-      { id: 'ribbon', icon: '🎀' },
+      { id: 'ribbon', icon: '💖' },
       { id: 'sunglasses', icon: '😎' },
     ];
 
@@ -1848,6 +1928,23 @@
       });
     }
 
+    const winCounterEl = document.getElementById('win-counter');
+    const winTimerEl = document.getElementById('win-timer');
+    const winFaceEl = document.getElementById('win-face');
+
+    function fmtLcd(n) {
+      const clamped = Math.max(-99, Math.min(999, n));
+      if (clamped < 0) return '-' + String(Math.abs(clamped)).padStart(2, '0');
+      return String(clamped).padStart(3, '0');
+    }
+
+    function setWinFace(mood) {
+      if (mood === 'win') winFaceEl.textContent = '😎';
+      else if (mood === 'lose') winFaceEl.textContent = '😵';
+      else if (mood === 'oh') winFaceEl.textContent = '😮';
+      else winFaceEl.textContent = '😊';
+    }
+
     function updateHUD() {
       hudMineLabel.textContent = `남은 ${getActiveMineEmoji()}`;
       modeFlagIcon.textContent = getActiveFlagEmoji();
@@ -1855,6 +1952,9 @@
       hudTime.textContent = fmtTime(state.elapsed);
       hudHints.textContent = state.hintsLeft;
       albumCountEl.textContent = `${state.save.stickers.length}/${getAllStickers().length}`;
+      if (winCounterEl) winCounterEl.textContent = fmtLcd(state.flagsLeft);
+      if (winTimerEl) winTimerEl.textContent = fmtLcd(state.elapsed);
+      setWinFace(state.won ? 'win' : (state.gameOver ? 'lose' : 'normal'));
     }
 
     function updateTutorialBanner() {
@@ -1883,6 +1983,7 @@
         if (!state.gameOver && !state.won) {
           state.elapsed++;
           hudTime.textContent = fmtTime(state.elapsed);
+          if (winTimerEl) winTimerEl.textContent = fmtLcd(state.elapsed);
         }
       }, 1000);
     }
@@ -2164,6 +2265,7 @@
       }
       sfxLose();
       say('lose');
+      setWinFace('lose');
       updateTutorialBanner();
       renderBoard();
       const mineLabel = getMineLabel();
@@ -2174,7 +2276,7 @@
         resultEmoji.textContent = getActiveMineEmoji();
       }
       resultTitle.textContent = `앗! ${mineLabel} 발견! 😆`;
-      resultDesc.textContent = '괜찮아요! 바로 새 판 눌러서 다시 팡팡 깨봐요 💪';
+      resultDesc.textContent = '괜찮아요! 가운데 😊 버튼 눌러서 바로 다시 도전해요!';
       resultReward.classList.add('hidden');
       resultOverlay.classList.remove('hidden');
     }
@@ -2182,7 +2284,7 @@
     function renderBoard() {
       boardEl.style.gridTemplateColumns = `repeat(${state.cols}, minmax(0, 1fr))`;
       boardEl.innerHTML = '';
-      const sizeClass = state.cols === 5 ? 'size-6' : `size-${state.cols}`;
+      const sizeClass = `size-${state.cols}`;
       const minePhoto = getSlotPhoto('mineSlot');
       const flagPhoto = getSlotPhoto('flagSlot');
 
@@ -2211,9 +2313,14 @@
           } else {
             btn.classList.add('hidden-tile');
             if (cell.flagged) {
-              if (flagPhoto) btn.innerHTML = `<img class="cell-avatar" src="${flagPhoto}" alt="깃발 캐릭터" />`;
-              else btn.textContent = getActiveFlagEmoji();
-              if (cell.shielded) btn.classList.add('shielded');
+              if (state.gameOver && !cell.mine) {
+                btn.classList.add('wrong-flag');
+                btn.textContent = '❌';
+              } else if (flagPhoto) {
+                btn.innerHTML = `<img class="cell-avatar" src="${flagPhoto}" alt="깃발 캐릭터" />`;
+              } else {
+                btn.textContent = getActiveFlagEmoji();
+              }
             }
           }
 
@@ -2222,6 +2329,16 @@
             if (state.tutStage === 0 && r === 2 && c === 1) btn.classList.add('tut-target');
             if (state.tutStage === 1 && r === 0 && c === 4 && !cell.flagged) btn.classList.add('tut-target');
           }
+
+          btn.addEventListener('pointerdown', () => {
+            if (!state.won && !state.gameOver && !cell.flagged) setWinFace('oh');
+          });
+          btn.addEventListener('pointerup', () => {
+            if (!state.won && !state.gameOver) setWinFace('normal');
+          });
+          btn.addEventListener('pointerleave', () => {
+            if (!state.won && !state.gameOver) setWinFace('normal');
+          });
 
           btn.addEventListener('click', (e) => {
             e.preventDefault();
@@ -2559,7 +2676,7 @@
             ctx.fillText('👑', size / 2, 34);
           } else if (deco === 'ribbon') {
             ctx.font = '62px sans-serif';
-            ctx.fillText('🎀', size * 0.72, 38);
+            ctx.fillText('💖', size * 0.72, 38);
           } else if (deco === 'bunny') {
             ctx.font = '74px sans-serif';
             ctx.fillText('🐰', size / 2, 34);
@@ -2718,6 +2835,7 @@
     document.querySelectorAll('.diff-btn').forEach(btn => btn.addEventListener('click', () => newGame(btn.dataset.diff)));
     document.getElementById('tut-banner-action').addEventListener('click', () => newGame('easy'));
     document.getElementById('restart-btn').addEventListener('click', () => newGame(state.diff));
+    document.getElementById('win-face').addEventListener('click', () => newGame(state.diff));
     document.getElementById('result-retry-btn').addEventListener('click', () => newGame(state.diff === 'tutorial' ? 'easy' : state.diff));
     document.getElementById('hint-btn').addEventListener('click', useHint);
     document.getElementById('cheer-card').addEventListener('click', () => {

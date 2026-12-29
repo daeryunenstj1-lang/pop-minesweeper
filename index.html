@@ -684,8 +684,130 @@
       border: 1.5px solid var(--card-border);
       border-radius: 14px;
       padding: 8px 10px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
+    }
+
+    .rank-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin: 0 auto;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #ffe066, #ffb347);
+      color: #5c3400;
+      box-shadow: 0 3px 10px rgba(255, 179, 71, 0.35);
+    }
+
+    .result-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .stat-mini {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--card-border);
+      border-radius: 12px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .stat-mini-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .stat-mini-val {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text-main);
+      margin-top: 1px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .gacha-box {
+      background: linear-gradient(135deg, #fff5d6, #ffe8f3);
+      border: 2px dashed #ff9bb8;
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .gacha-title {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--accent-text);
+    }
+
+    .gacha-reel {
+      background: #fff;
+      border: 2px solid var(--board-border);
+      border-radius: 12px;
+      padding: 9px 8px;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--text-main);
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease;
+    }
+
+    .gacha-reel.spinning {
+      animation: reelTick 0.12s ease-in-out infinite alternate;
+    }
+
+    @keyframes reelTick {
+      0% { transform: scale(0.97) translateY(-1px); }
+      100% { transform: scale(1.03) translateY(1px); }
+    }
+
+    .gacha-btn {
+      border: none;
+      background: linear-gradient(90deg, #ff6b9d, #ff8fab);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 8px 12px;
+      border-radius: 11px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #d63d73;
+    }
+
+    .gacha-btn:disabled {
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .share-btn {
+      flex: 1;
+      border: 1.5px solid var(--card-border);
+      background: #fee500;
+      color: #3c1e1e;
+      font-size: 12.5px;
+      font-weight: 900;
+      padding: 10px 8px;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #d9c000;
+    }
+
+    .share-btn:active {
+      transform: translateY(2px);
     }
 
     .cta-btn {
@@ -1261,11 +1383,41 @@
 
       <div id="result-overlay" class="result-overlay hidden">
         <div class="result-box">
-          <div id="result-emoji" style="font-size: 40px;">🎉</div>
+          <div id="result-emoji" style="font-size: 38px;">🎉</div>
+          <div id="result-rank" class="rank-pill hidden">🏆 등급 S</div>
           <h2 id="result-title">완벽 클리어!!</h2>
           <p id="result-desc"></p>
+
+          <div id="result-stats" class="result-stats hidden">
+            <div class="stat-mini">
+              <div class="stat-mini-label">⏱️ 클리어 타임</div>
+              <div id="stat-time" class="stat-mini-val">00:00</div>
+            </div>
+            <div class="stat-mini">
+              <div class="stat-mini-label">🔥 최대 연쇄</div>
+              <div id="stat-combo" class="stat-mini-val">0칸</div>
+            </div>
+            <div class="stat-mini">
+              <div class="stat-mini-label">🖱️ 클릭 수</div>
+              <div id="stat-clicks" class="stat-mini-val">0회</div>
+            </div>
+            <div class="stat-mini">
+              <div class="stat-mini-label">🔍 힌트 사용</div>
+              <div id="stat-hints" class="stat-mini-val">노힌트!</div>
+            </div>
+          </div>
+
+          <div id="gacha-box" class="gacha-box hidden">
+            <div class="gacha-title">🎰 승리 특전! 남편/행운 보상 뽑기</div>
+            <div id="gacha-reel" class="gacha-reel">❓ 버튼을 눌러 뽑아보세요!</div>
+            <button id="gacha-spin-btn" type="button" class="gacha-btn">🎲 보상 뽑기!</button>
+          </div>
+
           <div id="result-reward" class="reward-badge hidden"></div>
-          <button id="result-retry-btn" class="cta-btn">한 판 더 팡팡! ✨</button>
+          <div class="result-actions">
+            <button id="result-share-btn" type="button" class="share-btn hidden">📋 결과 공유</button>
+            <button id="result-retry-btn" class="cta-btn" style="flex:1.2;">한 판 더! ✨</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1642,6 +1794,11 @@
       shieldLeft: 2,
       hintsLeft: 3,
       elapsed: 0,
+      clicks: 0,
+      maxCombo: 0,
+      hintsUsed: 0,
+      lastRank: 'S',
+      lastGacha: '',
       timerId: null,
       heartSeconds: 15 * 60,
       heartRunning: false,
@@ -2003,6 +2160,10 @@
       state.shieldLeft = 2;
       state.hintsLeft = 3;
       state.elapsed = 0;
+      state.clicks = 0;
+      state.maxCombo = 0;
+      state.hintsUsed = 0;
+      state.lastGacha = '';
       state.tutStage = 0;
       state.grid = Array.from({ length: state.rows }, () =>
         Array.from({ length: state.cols }, () => ({
@@ -2124,6 +2285,11 @@
         }
       }
 
+      if (opened > 0) {
+        state.clicks++;
+        if (opened > state.maxCombo) state.maxCombo = opened;
+      }
+
       if (opened >= 4) {
         sfxCascade(opened);
         haptic(22);
@@ -2176,6 +2342,7 @@
       if (state.gameOver || state.won || state.hintsLeft <= 0) return;
       if (state.firstClick) {
         state.hintsLeft--;
+        state.hintsUsed++;
         sfxHint();
         say('hint');
         revealCell(Math.floor(state.rows / 2), Math.floor(state.cols / 2));
@@ -2192,6 +2359,7 @@
       if (!candidates.length) return;
       const [hr, hc] = pick(candidates);
       state.hintsLeft--;
+      state.hintsUsed++;
       sfxHint();
       say('hint');
       revealCell(hr, hc);
@@ -2199,6 +2367,89 @@
       updateHUD();
       renderBoard();
     }
+
+    const resultRankEl = document.getElementById('result-rank');
+    const resultStatsEl = document.getElementById('result-stats');
+    const statTimeEl = document.getElementById('stat-time');
+    const statComboEl = document.getElementById('stat-combo');
+    const statClicksEl = document.getElementById('stat-clicks');
+    const statHintsEl = document.getElementById('stat-hints');
+    const gachaBoxEl = document.getElementById('gacha-box');
+    const gachaReelEl = document.getElementById('gacha-reel');
+    const gachaSpinBtn = document.getElementById('gacha-spin-btn');
+    const resultShareBtn = document.getElementById('result-share-btn');
+
+    function calcRank(diffKey, sec, hints) {
+      const fast = diffKey === 'hard' ? 120 : diffKey === 'normal' ? 75 : 45;
+      const mid = diffKey === 'hard' ? 210 : diffKey === 'normal' ? 130 : 85;
+      if (hints === 0 && sec <= fast) return { grade: 'SSS', label: '🏆 전설의 지뢰 헌터 (SSS)' };
+      if (hints === 0 && sec <= mid) return { grade: 'SS', label: '👑 노힌트 천재 (SS)' };
+      if (hints === 0) return { grade: 'S', label: '💎 깔끔 그 자체 (S)' };
+      if (sec <= mid) return { grade: 'A', label: '✨ 센스 만점 (A)' };
+      return { grade: 'B', label: '💖 귀엽게 성공 (B)' };
+    }
+
+    function getGachaPool() {
+      const iName = (state.save.custom.idolName || '최애').trim();
+      const dName = (state.save.custom.daughterName || '우리 아기').trim();
+      const base = [
+        '☕ 남편이 아아 사오기!',
+        '🧽 오늘 설거지 완전 면제권',
+        '💆‍♀️ 남편 어깨 마사지 10분',
+        '🍰 달달한 디저트 배달 찬스',
+        '👑 오늘 하루 여왕님 모드',
+        '🛌 엄마 자유시간 30분 획득',
+        `💌 ${iName}의 "당신이 1등!" 심쿵 멘트`,
+        `😘 ${dName} 뽀뽀 찬스 ×10회`,
+        '🍗 오늘 저녁 메뉴 선택권!'
+      ];
+      (state.save.custom.extraStickers || []).forEach(s => {
+        base.push(`${s.emoji} ${s.name}`);
+      });
+      return base;
+    }
+
+    let gachaTimer = null;
+    gachaSpinBtn.addEventListener('click', () => {
+      if (gachaTimer) return;
+      const pool = getGachaPool();
+      gachaSpinBtn.disabled = true;
+      gachaSpinBtn.textContent = '두구두구... 돌아가는 중!';
+      gachaReelEl.classList.add('spinning');
+      let ticks = 0;
+      const totalTicks = 18;
+      gachaTimer = setInterval(() => {
+        ticks++;
+        const item = pick(pool);
+        gachaReelEl.textContent = item;
+        playTone(480 + (ticks % 6) * 65, 0.045, 'triangle', 0.055);
+        if (ticks >= totalTicks) {
+          clearInterval(gachaTimer);
+          gachaTimer = null;
+          gachaReelEl.classList.remove('spinning');
+          const finalReward = pick(pool);
+          state.lastGacha = finalReward;
+          gachaReelEl.textContent = `🎉 당첨: ${finalReward}`;
+          gachaSpinBtn.textContent = '✅ 뽑기 완료! (캡처해서 청구!)';
+          sfxWin();
+          haptic([30, 30, 50]);
+          launchConfetti();
+        }
+      }, 75);
+    });
+
+    resultShareBtn.addEventListener('click', async () => {
+      const diffName = DIFFS[state.diff].label;
+      const rewardLine = state.lastGacha ? `\n🎰 당첨 보상: ${state.lastGacha}` : '';
+      const text = `💖 팡팡 지뢰찾기 [${diffName}] 클리어!\n🏆 등급: ${state.lastRank} · ⏱️ ${fmtTime(state.elapsed)}\n🔥 최대연쇄: ${state.maxCombo}칸 · 🖱️ 클릭: ${state.clicks}회 · 🔍 힌트: ${state.hintsUsed === 0 ? '노힌트!' : state.hintsUsed + '회'}${rewardLine}\n여보 나 이겼어!! 보상 약속 지켜~~ 😆`;
+      try {
+        await navigator.clipboard.writeText(text);
+        resultShareBtn.textContent = '✅ 복사됨! 카톡에 붙여넣기';
+      } catch (e) {
+        prompt('아래 결과를 복사해서 카톡에 보내보세요!', text);
+      }
+      setTimeout(() => { resultShareBtn.textContent = '📋 결과 공유'; }, 2200);
+    });
 
     function checkWin() {
       const totalSafe = state.rows * state.cols - state.mines;
@@ -2235,7 +2486,7 @@
           const bonus = pick(allStickers);
           rewardText = `✨ 올 클리어 행운 카드: ${bonus.emoji} ${bonus.name}`;
         }
-        if (evolved && state.save.custom.babyPhoto) {
+        if (evolved && getSlotPhoto('mascotSlot')) {
           rewardText = `🌟 캐릭터 진화! ${nextEvo.badge} Lv.${nextEvo.lv} ${nextEvo.title} · ` + rewardText;
         }
         persistSave();
@@ -2244,13 +2495,34 @@
         updateTutorialBanner();
         renderBoard();
 
+        const rank = calcRank(state.diff, state.elapsed, state.hintsUsed);
+        state.lastRank = rank.grade;
+        state.lastGacha = '';
+        if (gachaTimer) { clearInterval(gachaTimer); gachaTimer = null; }
+
         resultEmoji.textContent = evolved ? nextEvo.badge : pick(['🎉', '💖', '👑', '✨']);
+        resultRankEl.textContent = rank.label;
+        resultRankEl.classList.remove('hidden');
         resultTitle.textContent = state.diff === 'tutorial'
           ? '연습 완벽 클리어! 🎉'
-          : (evolved ? `캐릭터 Lv.${nextEvo.lv} 진화!!` : (isNewBest ? '최고 기록! 대성공!' : '시원하게 클리어!!'));
-        resultDesc.textContent = `${DIFFS[state.diff].label} 난이도를 ${fmtTime(state.elapsed)}만에 팡팡 깼어요!`;
+          : (evolved ? `캐릭터 Lv.${nextEvo.lv} 진화!!` : (isNewBest ? '🏆 최고 기록 경신!!' : '시원하게 클리어!!'));
+        resultDesc.textContent = `${DIFFS[state.diff].label} ${state.rows}×${state.cols} · 누적 승리 ${state.save.wins}회`;
+
+        statTimeEl.textContent = fmtTime(state.elapsed);
+        statComboEl.textContent = `${state.maxCombo}칸 팡!`;
+        statClicksEl.textContent = `${state.clicks}회`;
+        statHintsEl.textContent = state.hintsUsed === 0 ? '노힌트!' : `${state.hintsUsed}회`;
+        resultStatsEl.classList.remove('hidden');
+
+        gachaReelEl.classList.remove('spinning');
+        gachaReelEl.textContent = '❓ 버튼을 눌러 뽑아보세요!';
+        gachaSpinBtn.disabled = false;
+        gachaSpinBtn.textContent = '🎲 보상 뽑기!';
+        gachaBoxEl.classList.remove('hidden');
+
         resultReward.textContent = rewardText;
         resultReward.classList.remove('hidden');
+        resultShareBtn.classList.remove('hidden');
         resultOverlay.classList.remove('hidden');
       }
     }
@@ -2275,6 +2547,10 @@
       } else {
         resultEmoji.textContent = getActiveMineEmoji();
       }
+      resultRankEl.classList.add('hidden');
+      resultStatsEl.classList.add('hidden');
+      gachaBoxEl.classList.add('hidden');
+      resultShareBtn.classList.add('hidden');
       resultTitle.textContent = `앗! ${mineLabel} 발견! 😆`;
       resultDesc.textContent = '괜찮아요! 가운데 😊 버튼 눌러서 바로 다시 도전해요!';
       resultReward.classList.add('hidden');
